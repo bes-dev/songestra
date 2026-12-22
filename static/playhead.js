@@ -1,5 +1,7 @@
+import { drawHarmonicaTabs, selectHarmonicaKey } from "./harmonica-view.js";
+import { instrumentView } from "./instrument-model.js";
 import { beatBox } from "./notation.js";
-import { drawNeck } from "./neck.js";
+import { drawInstrument } from "./instrument-view.js";
 import { drawGrip } from "./grip.js";
 import { $ } from "./ui.js";
 
@@ -45,7 +47,16 @@ export function createPlayhead(api, pointer) {
     const bar = pointer.staff()?.bars[index];
     const beats = bar?.voices[0]?.beats;
     if (!beats?.length) return;
-    drawNeck(bar, relative);
+    const harp = instrumentView(bar.staff) === "harmonica";
+    const tabs = drawHarmonicaTabs(
+      bar,
+      relative,
+      harp,
+      force || followOn,
+      force,
+      api.settings.display.scale,
+    );
+    drawInstrument(bar, harp ? Math.round(relative) : relative);
     const beat =
       beats.findLast((b) => b.playbackStart <= relative + 1) || beats[0];
     const master = bar.masterBar;
@@ -56,6 +67,11 @@ export function createPlayhead(api, pointer) {
     );
     const label = "Beat " + pulse + " / " + master.timeSignatureNumerator;
     if ($("liveBeat").textContent !== label) $("liveBeat").textContent = label;
+    if (tabs) {
+      $("grip").hidden = true;
+      lastBeat = null;
+      return;
+    }
     if (!force && beat === lastBeat) return;
     if (document.body.classList.contains("stage")) drawGrip(bar, beat);
     const hit = beatBox(api.boundsLookup?.findBeats(beat));
@@ -95,6 +111,16 @@ export function createPlayhead(api, pointer) {
     localStorage.setItem("autoFollow", followOn ? "on" : "off");
     if (followOn) draw(true);
   };
+  $("harmonicaNotation").onchange = () => draw(true);
+  $("harmonicaKey").onchange = () => {
+    const track = pointer.staff()?.track;
+    if (track) selectHarmonicaKey(track);
+    draw(true);
+  };
+  new MutationObserver(() => draw(true)).observe($("editStrip"), {
+    attributes: true,
+    attributeFilter: ["hidden"],
+  });
   api.postRenderFinished.on(() => {
     lastBeat = null;
     lastBar = -1;

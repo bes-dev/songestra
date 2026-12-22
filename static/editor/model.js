@@ -30,6 +30,7 @@ export function restBar(like) {
   return bar;
 }
 
-export const isFretted = (staff) => staff.isStringed && !staff.isPercussion;
+export const isFretted = (staff) =>
+  staff.isStringed && staff.showTablature && !staff.isPercussion;
 export const noteName = (pitch, octave = true) =>
   alphaTab.model.Tuning.getTextForTuning(pitch, octave);

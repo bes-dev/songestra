@@ -59,6 +59,14 @@ pub struct Score {
     pub tuning: Vec<String>,
     #[serde(default)]
     pub kind: Kind,
+    #[serde(default, rename = "harpKey", skip_serializing_if = "Option::is_none")]
+    pub harp_key: Option<u8>,
+    #[serde(
+        default,
+        rename = "harpDurations",
+        skip_serializing_if = "std::ops::Not::not"
+    )]
+    pub harp_durations: bool,
     pub bars: Vec<Bar>,
     #[serde(default = "default_name")]
     pub name: String,
@@ -75,6 +83,14 @@ pub struct Part {
     #[serde(default)]
     pub kind: Kind,
     pub capo: u8,
+    #[serde(default, rename = "harpKey", skip_serializing_if = "Option::is_none")]
+    pub harp_key: Option<u8>,
+    #[serde(
+        default,
+        rename = "harpDurations",
+        skip_serializing_if = "std::ops::Not::not"
+    )]
+    pub harp_durations: bool,
     pub bars: Vec<Bar>,
 }
 fn default_name() -> String {
@@ -92,6 +108,8 @@ pub struct Bar {
     pub uncertain: bool,
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub fx: Vec<(usize, usize, String)>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub harp: Vec<(usize, usize, String)>,
 }
 impl Score {
     pub fn validate(&self, end: u64) -> Result<()> {
@@ -108,6 +126,7 @@ impl Score {
             "Shorten the source summary"
         );
         ensure!(self.tracks.len() < 16, "Too many parts");
+        validate_harp_metadata(self.kind, self.program, self.harp_key, self.harp_durations)?;
         validate_part(
             self.kind,
             &self.name,
@@ -124,6 +143,7 @@ impl Score {
                     && part.bars.iter().zip(&self.bars).all(|(a, b)| a.ms == b.ms),
                 "All parts must share bar timestamps"
             );
+            validate_harp_metadata(part.kind, part.program, part.harp_key, part.harp_durations)?;
             validate_part(
                 part.kind,
                 &part.name,
@@ -137,6 +157,29 @@ impl Score {
         Ok(())
     }
 }
+fn validate_harp_metadata(kind: Kind, program: u8, key: Option<u8>, durations: bool) -> Result<()> {
+    ensure!(
+        !(key.is_some() || durations) || kind == Kind::Pitched && program == 22,
+        "Harmonica metadata requires a harmonica part"
+    );
+    ensure!(
+        key.is_none_or(|key| (43..=71).contains(&key)),
+        "harpKey must be the MIDI pitch of hole 1 blow on a harmonica"
+    );
+    Ok(())
+}
+
+fn harp_token(code: &str) -> bool {
+    let [b'+' | b'-', hole @ b'1'..=b'9', tail @ ..] = code.as_bytes() else {
+        return false;
+    };
+    let tail = match (hole, tail) {
+        (b'1', [b'0', rest @ ..]) => rest,
+        _ => tail,
+    };
+    matches!(tail, b"" | b"'" | b"''" | b"'''" | b"o")
+}
+
 fn validate_part(
     kind: Kind,
     name: &str,
@@ -157,7 +200,7 @@ fn validate_part(
             } else {
                 matches!(
                     n.as_bytes(),
-                    [b'A'..=b'G', b'1'..=b'6'] | [b'A'..=b'G', b'#' | b'b', b'1'..=b'6']
+                    [b'A'..=b'G', b'0'..=b'6'] | [b'A'..=b'G', b'#' | b'b', b'0'..=b'6']
                 )
             }),
         "tuning"
@@ -165,6 +208,7 @@ fn validate_part(
     ensure!(!bars.is_empty() && bars.len() <= 1500, "bar count");
     let mut prev = None;
     let mut notes = 0;
+    let mut previous_slot = [None; 9];
     for b in bars {
         ensure!(
             b.ms < end && prev.is_none_or(|t| b.ms > t),
@@ -208,27 +252,50 @@ fn validate_part(
                 notes += 1
             }
         }
+        let mut harp_targets = std::collections::HashSet::new();
+        for (index, lane, code) in &b.harp {
+            ensure!(
+                kind == Kind::Pitched
+                    && program == 22
+                    && harp_token(code)
+                    && *lane > 0
+                    && b.slots.get(*index).is_some_and(|slot| {
+                        slot.split_whitespace()
+                            .any(|pair| pair.starts_with(&format!("{lane}:")))
+                    })
+                    && harp_targets.insert((*index, *lane)),
+                "Invalid or duplicate harmonica tab {code}"
+            );
+        }
         for slot in &b.slots {
             let mut midi = std::collections::HashSet::new();
-            let mut used = [false; 9];
+            let mut used = [None; 9];
             for pair in slot.split_whitespace() {
                 let (s, f) = pair
                     .split_once(':')
                     .ok_or_else(|| anyhow::anyhow!("bad note"))?;
                 let s: usize = s.parse()?;
-                let n = f.parse::<u8>()?;
+                let tied = f.ends_with('~');
+                let n = f.strip_suffix('~').unwrap_or(f).parse::<u8>()?;
                 let valid = match kind {
                     Kind::Fretted => n <= 24,
                     Kind::Drums => (35..=81).contains(&n) && midi.insert(n),
                     Kind::Pitched => (12..=119).contains(&n) && midi.insert(n),
                 };
                 ensure!(
-                    (1..=tuning.len()).contains(&s) && !used[s] && valid,
+                    (1..=tuning.len()).contains(&s)
+                        && used[s].is_none()
+                        && valid
+                        && (!tied
+                            || kind == Kind::Pitched
+                                && program == 22
+                                && previous_slot[s] == Some(n)),
                     "bad string/fret"
                 );
-                used[s] = true;
+                used[s] = Some(n);
                 notes += 1;
             }
+            previous_slot = used;
         }
     }
     ensure!(notes > 0, "empty score");
@@ -307,6 +374,8 @@ fn validate_parts() {
     song.tracks[0].bars[1].ms -= 1;
     song.tracks[0].bars[1].slots[0] = "5:0".to_string();
     assert!(song.validate(48000).is_err());
+    song.tracks[0].tuning.push("B0".to_owned());
+    song.validate(48000).unwrap();
 }
 #[test]
 fn review_times() {
@@ -326,4 +395,29 @@ fn reject_invalid_technique_targets() {
     s.tracks[1].bars[0].fx.pop();
     s.bars[0].fx.push((0, 5, "full".into()));
     assert!(s.validate(12000).is_err());
+}
+
+#[test]
+fn validate_harmonica_tab() {
+    let source = serde_json::json!({
+        "title":"Harp study","artist":"","bpm":96,"meter":4,"capo":0,
+        "tuning":["1","2","3","4"],"kind":"pitched","program":22,"harpKey":60,
+        "bars":[{"ms":0,"chord":"","slots":["1:69","1:82","1:85",""],
+                 "harp":[[0,1,"-3''"],[1,1,"+6o"],[2,1,"-7o"]]}]
+    });
+    let mut score: Score = serde_json::from_value(source).unwrap();
+    score.validate(4000).unwrap();
+    score.bars[0].harp.push((3, 1, "+4".into()));
+    assert!(score.validate(4000).is_err());
+    score.bars[0].harp.pop();
+    score.bars[0].slots[3] = "1:85~".into();
+    score.validate(4000).unwrap();
+    score.bars[0].slots[3] = "1:84~".into();
+    assert!(score.validate(4000).is_err());
+    score.bars[0].slots[3].clear();
+    score.bars[0].harp[1].2 = "+11o".into();
+    assert!(score.validate(4000).is_err());
+    score.bars[0].harp[1].2 = "+6o".into();
+    score.program = 0;
+    assert!(score.validate(4000).is_err());
 }

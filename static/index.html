@@ -372,7 +372,7 @@
               <button
                 id="addTrack"
                 data-i="plus"
-                aria-label="Add track"
+                aria-label="Add instrument"
               ></button>
             </div>
             <ul id="tracks"></ul>
@@ -437,6 +437,21 @@
               <option value="both">Notes + tab</option>
               <option value="notes">Notes only</option>
             </select>
+            <select
+              id="harmonicaNotation"
+              aria-label="Harmonica notation"
+              hidden
+            >
+              <option value="tab">Harmonica tab</option>
+              <option value="notes">Notes only</option>
+            </select>
+            <label class="harpKey" hidden
+              >Richter key
+              <select
+                id="harmonicaKey"
+                aria-label="Richter harmonica key"
+              ></select
+            ></label>
             <button id="fretboard" aria-pressed="false">Fretboard</button>
             <button
               id="precision"
@@ -508,6 +523,12 @@
                 ><button id="noteNames" aria-pressed="false">Note names</button>
               </div>
               <canvas id="strings" aria-label="Live fretboard"></canvas>
+              <div
+                id="instrumentKeys"
+                role="group"
+                aria-label="Instrument notes"
+                hidden
+              ></div>
             </div>
           </section>
           <div class="row ribbon">
@@ -531,7 +552,17 @@
             <small></small>
           </aside>
           <div id="viewport" tabindex="0" aria-label="Score">
-            <div id="notation"></div>
+            <div id="notationSurface"><div id="notation"></div></div>
+            <section id="harmonicaTabs" aria-label="Harmonica tablature" hidden>
+              <div class="harpLegend">
+                <strong id="harmonicaLegend"></strong>
+                <span
+                  >4 blow · −4 draw · 123 chord · ′ bend · 6o overblow · −7o
+                  overdraw · ~ vibrato</span
+                >
+              </div>
+              <div id="harmonicaBars"></div>
+            </section>
             <div id="caret" hidden></div>
             <div id="measure" hidden></div>
             <div id="playhead" hidden></div>
@@ -615,7 +646,9 @@
             <div class="preview">
               <video id="take" playsinline></video
               ><video id="comparisonVideo" playsinline controls hidden></video
-              ><span id="hint">Frame both hands and the fretboard</span>
+              ><span id="hint"
+                >Keep the part of your instrument you play in view</span
+              >
             </div>
             <div class="row capture">
               <button

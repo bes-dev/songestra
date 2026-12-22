@@ -14,8 +14,9 @@ This inventory covers the desktop app, its standalone HTML player and the downlo
 | Combine evidence | Add sources → select main timeline → annotate alternate recordings, sheet music or tabs → submit one job | Essential within transcription. Which file controls playback and what reference files do |
 | Queue | Track status or cancel → work on another song → open result from notification or queue | Essential within transcription. Local app must stay open |
 | Watch a clip locally | Open or drag a video → Watch locally → playback without transcription | Reference. Useful when checking the source before analysis |
-| Read and listen | Choose track and notation → Original, Synth or Mix → follow score or fretboard | Essential. Source selection and the difference between pitch and string position |
-| Full-screen study | Expand source video → follow horizontal score → toggle notation, zoom hands, exit with Esc | Essential. 20-second example with audible original guitar |
+| Read and listen | Choose track and notation → Original, Synth or Mix → follow score and instrument view | Essential. Source selection and the difference between pitch and playing position |
+| Change instruments | Select a track → follow tabs or notation with its live playing view → click a key, fret, hole or drum pad to find the next occurrence | Essential. Carousel with guitar, piano, banjo, harmonica, drums and bass examples |
+| Full-screen study | Expand source video → follow horizontal score → toggle notation, zoom hands, exit with Esc | Essential. 1× examples with audible performances |
 | Isolate a phrase | Select beats or A/B → slow down → loop or One bar → set the click → inspect a frame | Essential. Show one realistic two-bar exercise |
 | Rehearse a part | Practice → choose track and bar range → full mix, backing or click → rehearse | Essential after loop. Explain track mute and solo for a full arrangement |
 | Edit notes and rhythm | Edit → select a beat/string → change notes, rhythm, bars or techniques → undo | Reference. Public page demonstrates where to start |
@@ -35,4 +36,4 @@ This inventory covers the desktop app, its standalone HTML player and the downlo
 | Use an offline lesson | Open HTML in a browser → choose notation and part → change speed, loop, solo or download GP copy | Essential. Explain recipient controls and what the file contains |
 | Recover from blockers | Missing tool, quota, unavailable model, stuck audio or wrong sync → use System check, Account, restart audio or retime | Reference, with links near each affected action |
 
-The first screen should answer three questions quickly. Can I get tabs from my own video? Can I ask AI to change and review a real arrangement? Can I hear and practice the same passage with the video? Put those three paths before the complete walkthrough. Keep recording, export and setup one navigation jump away.
+The first screen should answer three questions quickly. Can I get tabs from my own video? Can I ask AI to change and review a real arrangement? Can I hear and practice the same passage with the video? Put those three paths and the instrument examples before the complete walkthrough. Keep recording, export and setup one navigation jump away.

@@ -1,4 +1,19 @@
 import { Techniques } from "./fx.js";
+function slotNotes(slot) {
+  return slot
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((token) => {
+      const [lane, value] = token.split(":");
+      return {
+        lane: Number(lane),
+        value: value.replace(/~$/, ""),
+        tie: value.endsWith("~"),
+      };
+    });
+}
+
 export function toModel(score) {
   const { AlphaTexImporter } = alphaTab.importer;
   const settings = new alphaTab.Settings();
@@ -27,16 +42,9 @@ export function toModel(score) {
       const triplet = unit % 3 === 0;
       const duration = triplet ? (unit * 8) / 3 : unit * 4;
       const beats = bar.slots.map((slot) => {
-        const frets = slot.trim()
-          ? slot
-              .trim()
-              .split(/\s+/)
-              .map((pair) =>
-                special
-                  ? pair.split(":")[1]
-                  : pair.split(":").reverse().join("."),
-              )
-          : [];
+        const frets = slotNotes(slot).map(({ lane, value }) =>
+          special ? value : value + "." + lane,
+        );
         notes.push(frets.slice().sort().join(" "));
         if (part.kind === "pitched")
           frets.forEach((v, i) => (frets[i] = Techniques.pitch(+v)));
@@ -57,7 +65,18 @@ export function toModel(score) {
   const importer = new AlphaTexImporter();
   importer.initFromString(lines.join("\n"), settings);
   const parsed = importer.readScore();
-  tracks.forEach((part, ti) =>
+  // The text importer supplies a default string tuning even for a staff marked score-only.
+  // Pitched MIDI notes need an untuned staff so selecting it does not offer fretboard UI.
+  tracks.forEach((part, index) => {
+    if (part.kind === "pitched") {
+      const staff = parsed.tracks[index].staves[0];
+      staff.stringTuning.tunings = [];
+      staff.stringTuning.name = "";
+      staff.showTablature = false;
+    }
+  });
+  tracks.forEach((part, ti) => {
+    let last = new Map();
     part.bars.forEach((bar, bi) => {
       const beats = parsed.tracks[ti].staves[0].bars[bi].voices[0].beats;
       if (bar.chord || bar.uncertain) {
@@ -69,14 +88,40 @@ export function toModel(score) {
         parsed.tracks[ti].staves[0].addChord(id, chord);
         beats[0].chordId = id;
       }
+      const slots = bar.slots.map(slotNotes);
+      const pitchOf = (slot, lane) =>
+        Number(slots[slot].find((n) => n.lane === lane)?.value);
+      if (part.kind === "pitched" && part.program === 22) {
+        const markers = [];
+        if (part.harpKey) markers.push("HarpKey=" + part.harpKey);
+        if (part.harpEstimated) markers.push("HarpTiming=estimated");
+        if (bi === 0 && markers.length) beats[0].text = markers.join(" ");
+        slots.forEach((slot, j) => {
+          const next = new Map();
+          for (const { lane, value, tie } of slot) {
+            const note = beats[j].notes.find(
+              (n) => n.realValue === Number(value),
+            );
+            const origin = last.get(lane);
+            if (tie && origin?.realValue === note.realValue) {
+              note.isTieDestination = true;
+              note.tieOrigin = origin;
+              origin.tieDestination = note;
+            }
+            next.set(lane, note);
+          }
+          last = next;
+        });
+        for (const [slot, lane, code] of bar.harp || []) {
+          const beat = beats[slot];
+          beat.text = [beat.text, "Harp" + pitchOf(slot, lane) + "=" + code]
+            .filter(Boolean)
+            .join(" ");
+        }
+      }
       for (const [j, lane, code] of bar.fx || []) {
         const beat = beats[j];
-        const pitch = Number(
-          bar.slots[j]
-            .split(/\s+/)
-            .find((s) => s.startsWith(lane + ":"))
-            ?.split(":")[1],
-        );
+        const pitch = pitchOf(j, lane);
         const target =
           lane === 0
             ? beat
@@ -87,8 +132,8 @@ export function toModel(score) {
               );
         Techniques.set(target, code);
       }
-    }),
-  );
+    });
+  });
   return { parsed, expected, tracks, settings };
 }
 export function encodeGp(score) {

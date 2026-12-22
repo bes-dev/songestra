@@ -14,6 +14,7 @@ export const TUNINGS = {
   "8 string": [64, 59, 55, 50, 45, 40, 35, 30],
   "4-string bass": [43, 38, 33, 28],
   "5-string bass": [43, 38, 33, 28, 23],
+  "5-string banjo (open G)": [62, 59, 55, 50, 67],
   Ukulele: [69, 64, 60, 67],
 };
 

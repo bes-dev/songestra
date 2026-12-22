@@ -174,6 +174,10 @@ fn build_prompt(mode: Mode, end: u64) -> String {
     let mut prompt = include_str!("prompt.txt").replace("$END", &end.to_string());
     prompt.push_str(&crate::score::technique_prompt());
     if matches!(mode, Mode::Auto | Mode::Band) {
+        prompt = prompt.replace(
+            "Transcribe the complete six-string guitar performance in this working directory into playable guitar tablature.",
+            "Transcribe the complete performance in this working directory. Represent fretted instruments as playable tabs, pitched instruments as notes and drum kits as distinct hits.",
+        );
         prompt.push_str(include_str!("parts.txt"));
         if mode == Mode::Band {
             prompt.push_str("Explicit practice split requested. If a single guitar carries melody and accompaniment, divide the actual notes into complementary study parts. Use identical bar subdivisions, tuning, capo and instrument for those parts so they can be merged. Do not invent a second part for a monophonic performance.")

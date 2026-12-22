@@ -38,7 +38,8 @@ export function notationSettings() {
 
 // Also inlined into standalone lessons. Never change the underlying score.
 export function configureNotation(api, select, staff, preferred) {
-  const fretted = staff.isStringed && !staff.isPercussion;
+  const fretted =
+    staff.isStringed && staff.showTablature && !staff.isPercussion;
   const mode =
     fretted && ["both", "notes", "tab"].includes(preferred)
       ? preferred

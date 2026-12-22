@@ -1,3 +1,4 @@
+import { addDrums } from "./drums.js";
 import { editValue, modal, dialog, action, content, node } from "../ui.js";
 import { restBar } from "./model.js";
 import { TUNINGS, INSTRUMENTS } from "./tunings.js";
@@ -5,9 +6,18 @@ import { TUNINGS, INSTRUMENTS } from "./tunings.js";
 const { Track, AutomationType } = alphaTab.model;
 const PERCUSSION_CHANNEL = 9;
 
-function addTrack(score) {
+const trackTypes = {
+  Guitar: { program: 25, tuning: TUNINGS["Standard (EADGBE)"] },
+  "Bass (4 strings)": { program: 33, tuning: TUNINGS["4-string bass"] },
+  "Bass (5 strings)": { program: 33, tuning: TUNINGS["5-string bass"] },
+  Piano: { program: 0 },
+  Banjo: { program: 105, tuning: TUNINGS["5-string banjo (open G)"] },
+  Harmonica: { program: 22 },
+};
+function addTrack(score, name) {
+  const part = trackTypes[name];
   const track = new Track();
-  track.name = `Guitar ${score.tracks.length + 1}`;
+  track.name = name;
   track.ensureStaveCount(1);
   const used = new Set(
     score.tracks
@@ -20,13 +30,17 @@ function addTrack(score) {
   const [primary, secondary] = [...Array(16).keys()].filter(
     (channel) => !used.has(channel),
   );
+  if (primary === undefined)
+    throw Error("No MIDI channels available for another melodic track.");
   Object.assign(track.playbackInfo, {
-    program: INSTRUMENTS["Acoustic (steel)"],
-    primaryChannel: primary ?? 0,
-    secondaryChannel: secondary ?? primary ?? 0,
+    program: part.program,
+    primaryChannel: primary,
+    secondaryChannel: secondary ?? primary,
   });
   const staff = track.staves[0];
-  staff.stringTuning.tunings = [...TUNINGS["Standard (EADGBE)"]];
+  staff.showTablature = Boolean(part.tuning);
+  staff.showStandardNotation = true;
+  if (part.tuning) staff.stringTuning.tunings = [...part.tuning];
   staff.bars = score.masterBars.map(() => restBar());
   score.tracks.push(track);
 }
@@ -161,8 +175,20 @@ export function setupMixer(
     render();
   });
   addButton.onclick = () => {
-    doc.edit(addTrack);
-    cursor.set({ track: Infinity, bar: 0, beat: 0 });
+    dialog("Add instrument");
+    for (const name of [...Object.keys(trackTypes), "Drum kit"]) {
+      action(name, "plus", () => {
+        try {
+          doc.edit((score) =>
+            name === "Drum kit" ? addDrums(score) : addTrack(score, name),
+          );
+          cursor.set({ track: Infinity, bar: 0, beat: 0 });
+          modal.close();
+        } catch (e) {
+          content.append(node("p", e.message));
+        }
+      });
+    }
   };
   doc.changed.on((score) => (removeButton.disabled = score.tracks.length <= 1));
   removeButton.onclick = () => {

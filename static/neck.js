@@ -24,13 +24,7 @@ export function drawNeck(bar, relative) {
   latest = { bar, relative };
   const staff = bar.staff,
     n = staff.tuning.length;
-  $("fretboard").disabled = staff.isPercussion || !n;
-  if ($("fretboard").disabled) {
-    box.hidden = true;
-    $("fretboard").ariaPressed = "false";
-    return;
-  }
-  if (box.hidden) return;
+  if (box.hidden || canvas.hidden) return;
   const notes = [];
   for (const voice of bar.voices) {
     const beat = voice.beats.findLast((b) => b.playbackStart <= relative + 1);
@@ -142,11 +136,6 @@ function redraw() {
   key = null;
   if (latest) drawNeck(latest.bar, latest.relative);
 }
-$("fretboard").onclick = () => {
-  box.hidden = !box.hidden;
-  $("fretboard").ariaPressed = String(!box.hidden);
-  redraw();
-};
 $("noteNames").onclick = () => {
   $("noteNames").ariaPressed = String(!namesOn());
   redraw();
@@ -201,7 +190,10 @@ canvas.onclick = (e) => {
     if (next) break;
   }
   const beat = next || first;
-  if (beat) canvas.dispatchEvent(new CustomEvent("neckseek", { detail: beat }));
+  if (beat)
+    canvas.dispatchEvent(
+      new CustomEvent("neckseek", { detail: beat, bubbles: true }),
+    );
   else
     $("nowNotes").textContent =
       label(staff.tuning[lane] + staff.capo + fret) +

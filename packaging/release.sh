@@ -22,7 +22,7 @@ ditto "$app" "$stage/volume/Songestra.app"
 ln -s /Applications "$stage/volume/Applications"
 cp packaging/{ReadMe,Privacy}.txt "$stage/volume"
 if [[ "$mode" == beta ]]; then
-  echo 'Local test build only. Ad hoc signature, no Apple notarization. Gatekeeper may block downloaded copies.' > "$stage/volume/Beta.txt"
+  echo 'Public beta. Ad hoc signature, no Apple notarization. Gatekeeper may block downloaded copies.' > "$stage/volume/Beta.txt"
 fi
 dmg="$stage/$name.dmg"
 hdiutil create -quiet -volname "Songestra $version" -srcfolder "$stage/volume" -format UDZO -fs HFS+ "$dmg"

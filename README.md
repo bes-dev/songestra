@@ -1,10 +1,10 @@
 # Songestra
 
-**Cursor for guitarists.**
+**Cursor for musicians.**
 
 [Walkthrough and downloads](https://bes-dev.com/songestra/) · [GitHub Releases](https://github.com/bes-dev/songestra/releases)
 
-Songestra is a desktop workspace for learning songs on guitar. Open a score or transcribe a performance, edit individual parts, then play along with the video. Record a take to compare it with the original or ask for feedback on a particular phrase.
+Songestra is a desktop workspace for learning songs on guitar, bass, piano, banjo, harmonica and drums. Open a score or transcribe a performance, edit individual parts, then play along with the video. Record a take to compare it with the original or ask for feedback on a particular phrase.
 
 The player, editor and score exports work offline without an account. AI transcription, chat and coaching are optional.
 
@@ -16,7 +16,7 @@ The player, editor and score exports work offline without an account. AI transcr
 
 | Platform | Package | Setup |
 | --- | --- | --- |
-| macOS 14.4 or newer, Apple Silicon | DMG | Drag Songestra into Applications. The local beta has an ad hoc signature and is not notarized. |
+| macOS 14.4 or newer, Apple Silicon | DMG | Drag Songestra into Applications. The beta has an ad hoc signature and is not notarized. |
 | Windows x64 | ZIP | Extract the entire folder and run `Songestra.exe`. Requires WebView2 Evergreen. This unsigned build is experimental. |
 | Linux x64 and ARM64 | TAR.GZ | Extract the archive and run `./songestra`. Requires GTK 3, WebKitGTK 4.1 and GStreamer codecs. See the installation guide for Debian packages. |
 
@@ -66,6 +66,20 @@ Open **Help → System check** to see which tools Songestra can find.
 | Shift + M | Mark the current moment for review |
 | Cmd/Ctrl + Z or Cmd/Ctrl + Shift + Z | Undo or redo |
 | Esc | Exit full screen or close the current panel |
+
+## Play along with another instrument
+
+Use **Auto-detect instruments** when importing a performance. Select a track to open its view. You can also use **Tracks → Add instrument** to start a part.
+
+| Track | Score view | Practice controls |
+| --- | --- | --- |
+| Piano and other pitched parts | Standard notation | Full 88-key keyboard (A0–C8) with the current notes highlighted. Click a key to jump to its next occurrence. |
+| Drum kit | Percussion notation | Hit groups light up together, such as kick and hi-hat. Click a pad to find the next hit. |
+| Bass guitar | Bass tabs or standard notation | Dedicated bass fretboard. Add four-string (EADG) or five-string (BEADG) bass from the track menu. Alternate tunings are supported. |
+| Banjo and other fretted parts | Tabs, notation or both | Fretboard with the track’s actual tuning. Five-string banjo has an open-G preset. |
+| Diatonic harmonica | Ten-hole Richter tab | Choose the key of your instrument. Read bare hole numbers for blow and a minus sign for draw. Chords share one symbol, bends use primes, and beat lines mark timing. Full screen follows playback along one horizontal line. Hover a dotted tab symbol for alternate positions. Switch to Notes only for standard notation. |
+
+The views follow the selected track in the normal and full-screen players. Songestra uses the pitches and hits in the score. Harmonica positions are mapped from pitch when the transcription has no position annotation. The tab indicates an assumed key and flags pitches that are unavailable on the selected harmonica. It does not infer a pianist’s hands or fingering, a drummer’s sticking, or the key of a harmonica from pitches alone.
 
 ## Transcribe a performance
 

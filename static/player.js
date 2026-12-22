@@ -1,3 +1,4 @@
+import { setHarmonicaProject } from "./harmonica-view.js";
 import { lessonPage, midiBytes } from "./share/export.js";
 import { guardSound, resumeAudio } from "./sound.js";
 import {
@@ -288,9 +289,7 @@ video.onpause = () => {
   rememberSong();
 };
 video.onseeked = followsVideo;
-video.ontimeupdate = () => {
-  if (document.hidden) followsVideo();
-};
+video.ontimeupdate = followsVideo;
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && timer) {
     if (original) followsVideo();
@@ -674,6 +673,7 @@ function load(project, data, raw, initial = position(project.id)) {
   loading = false;
   if (!ok) return false;
   song = { ...project, id: studioApi.id };
+  setHarmonicaProject(song.id);
   current = initial.bar || 0;
   lastTick = initial.tick || 0;
   pendingTick = lastTick;

@@ -4,7 +4,7 @@
 
 Run `packaging/release.sh beta` on an Apple Silicon Mac with Xcode, Rust, Python 3, Node, npm and an FFmpeg build with libx264. The build obtains alphaTab's readable distribution from a checksum-pinned npm archive and collects third-party notices from the locked Cargo graph. It runs the Rust, JavaScript and native WebKit suites, creates an ad hoc signed DMG and verifies the checksum and app signature from a read-only mount. The smoke test uses a separate temporary library and generated camera and microphone streams.
 
-The target is macOS 14.4 or newer on arm64. Verify the minimum OS on actual hardware before claiming compatibility. The local beta may be blocked by Gatekeeper on another Mac. Do not distribute this image publicly.
+The target is macOS 14.4 or newer on arm64. Verify the minimum OS on actual hardware before claiming compatibility. Gatekeeper may block downloaded beta copies. Label the ad hoc signature and lack of notarization wherever the beta is offered.
 
 The existing developer build remains available through `packaging/build.sh`. Only this developer build contains the downloaded yt-dlp executable. Release images use external tools. See [the user guide](ReadMe.txt) and [privacy information](Privacy.txt). Use Help → System check on a new installation.
 

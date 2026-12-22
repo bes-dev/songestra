@@ -5,14 +5,14 @@
 <key>CFBundleName</key><string>Songestra</string>
 <key>CFBundleIdentifier</key><string>app.songestra.desktop</string>
 <key>CFBundleExecutable</key><string>Songestra</string>
-<key>CFBundleVersion</key><string>18</string>
-<key>CFBundleShortVersionString</key><string>0.11.3</string>
+<key>CFBundleVersion</key><string>19</string>
+<key>CFBundleShortVersionString</key><string>0.12.0</string>
 <key>CFBundleDisplayName</key><string>Songestra</string>
 <key>LSMinimumSystemVersion</key><string>14.4</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>AppIcon</string>
-<key>NSCameraUsageDescription</key><string>Record your playing for a guitar lesson. You choose when to submit the take.</string>
-<key>NSMicrophoneUsageDescription</key><string>Record guitar audio with your practice video.</string>
+<key>NSCameraUsageDescription</key><string>Record your playing for a practice review. You choose when to submit the take.</string>
+<key>NSMicrophoneUsageDescription</key><string>Record your instrument audio with your practice video.</string>
 <key>NSSpeechRecognitionUsageDescription</key><string>Transcribe comments about marked passages when you choose Dictate.</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>

@@ -1,6 +1,10 @@
 import { library, sourceKey } from "./editor/library.js";
-import { json, request } from "./io.js";
+import { json, request, videoUrl } from "./io.js";
 import { encodeGp } from "./gp.js";
+import {
+  estimateHarmonicaTiming,
+  needsHarmonicaTiming,
+} from "./harmonica-timing.js";
 
 export const studies = [
   {
@@ -108,6 +112,24 @@ export async function catalog() {
     last: songs.find((s) => s.id === localStorage.getItem("recentSong")),
   };
 }
+function mediaDuration(id) {
+  return new Promise((resolve) => {
+    const video = document.createElement("video");
+    const finish = (duration) => {
+      clearTimeout(timeout);
+      video.onloadedmetadata = video.onerror = null;
+      video.removeAttribute("src");
+      video.load();
+      resolve(duration);
+    };
+    const timeout = setTimeout(() => finish(0), 1800);
+    video.onloadedmetadata = () => finish(video.duration * 1000);
+    video.onerror = () => finish(0);
+    video.preload = "metadata";
+    video.src = videoUrl(id);
+  });
+}
+
 export async function openData(project) {
   const draft = await library.get(project.id);
   if (project.sourceId) {
@@ -115,7 +137,18 @@ export async function openData(project) {
       project.sourceId === "demo" ? "/demo" : "/jobs/" + project.sourceId;
     const original = await json(base + "/score.json");
     const raw = read(sourceKey(project.sourceId)) || original;
-    return { bytes: draft?.data.bytes || encodeGp(raw), raw };
+    if (draft) return { bytes: draft.data.bytes, raw };
+    let score = raw;
+    if (needsHarmonicaTiming(raw)) {
+      const [wave, duration] = await Promise.all([
+        json(base + "/wave.json", { signal: AbortSignal.timeout(1800) }).catch(
+          () => null,
+        ),
+        mediaDuration(project.sourceId),
+      ]);
+      score = estimateHarmonicaTiming(raw, wave, duration);
+    }
+    return { bytes: encodeGp(score), raw };
   }
   if (draft) return { bytes: draft.data.bytes };
   if (project.id === "demo")

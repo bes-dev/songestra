@@ -17,7 +17,12 @@ export function drawGrip(bar, beat) {
     (staff.capo ? " · Capo " + staff.capo : "");
   if ($("stageTuning").textContent !== label)
     $("stageTuning").textContent = label;
-  if (strings < 3 || strings > 9 || staff.isPercussion) {
+  if (
+    strings < 3 ||
+    strings > 9 ||
+    staff.isPercussion ||
+    !staff.showTablature
+  ) {
     box.hidden = true;
     return;
   }

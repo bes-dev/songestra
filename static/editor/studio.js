@@ -259,7 +259,7 @@ function tune(source, index, commit) {
     preset,
     node(
       "small",
-      "String 1 is the highest string. Choose a pitch for each string.",
+      "Choose an open pitch for each string, starting with the top line of the tab.",
     ),
   );
   const rows = node("div", "", "strings");
@@ -316,7 +316,7 @@ function tune(source, index, commit) {
     target.forEach((v, i) => {
       const row = node("label", "String " + (i + 1)),
         pitch = node("select");
-      for (let n = 24; n <= 95; n++) pitch.add(new Option(noteName(n), n));
+      for (let n = 12; n <= 95; n++) pitch.add(new Option(noteName(n), n));
       pitch.value = v;
       pitch.onchange = () => {
         target[i] = +pitch.value;

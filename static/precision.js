@@ -229,7 +229,13 @@ $("scrub").addEventListener("pointermove", (e) => {
   hover.textContent = precise(ratio * player.end);
 });
 $("scrub").addEventListener("pointerleave", () => (hover.hidden = true));
-$("strings").addEventListener("neckseek", ({ detail: beat }) => {
+$("harmonicaTabs").addEventListener("harpseek", ({ detail: { bar, tick } }) => {
+  if (!api.tickCache || document.body.classList.contains("taking")) return;
+  player.pause();
+  player.navigateBar(bar.index);
+  player.seek(api.tickCache.getMasterBarStart(bar.masterBar) + tick);
+});
+$("neck").addEventListener("neckseek", ({ detail: beat }) => {
   if (!api.tickCache || document.body.classList.contains("taking")) return;
   player.pause();
   player.navigateBar(beat.voice.bar.index);

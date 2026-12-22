@@ -10,8 +10,8 @@ function request(url, options = {}) {
   if (desktop) headers.set(desktop.header, desktop.session);
   return fetch(url, { ...options, headers });
 }
-async function json(url) {
-  const r = await request(url, { cache: "no-store" });
+async function json(url, options) {
+  const r = await request(url, { cache: "no-store", ...options });
   if (!r.ok) throw Error("Could not open this session");
   return r.json();
 }

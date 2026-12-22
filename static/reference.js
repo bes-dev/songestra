@@ -26,7 +26,7 @@ export function referenceFor(
           fx: Techniques.read(b, "beat"),
           notes: b.notes.map((n) => ({
             midi: n.realValue,
-            ...(n.isStringed
+            ...(staff.showTablature && n.isStringed
               ? { string: staff.tuning.length + 1 - n.string, fret: n.fret }
               : {}),
             fx: Techniques.read(n, "note"),
@@ -49,13 +49,19 @@ export function referenceFor(
     artist: score.artist,
     track: track.name || "Track " + (trackIndex + 1),
     trackIndex,
+    program: track.playbackInfo.program,
+    kind: staff.isPercussion
+      ? "drums"
+      : staff.isStringed && staff.showTablature
+        ? "fretted"
+        : "pitched",
     first,
     last,
     speed,
     click,
     countIn,
     backing,
-    tuning: staff.tuning,
+    tuning: staff.showTablature ? staff.tuning : [],
     capo: staff.capo,
     bars,
     timeline: [],
