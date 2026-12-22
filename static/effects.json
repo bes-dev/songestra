@@ -1,0 +1,191 @@
+[
+  {
+    "scope": "guitar",
+    "key": "slideOutType",
+    "label": "Slide",
+    "choices": [
+      ["slide", "Shift slide", "sl", 1],
+      ["legato", "Legato slide", "ls", 2],
+      ["outUp", "Slide out up", "/↑", 3],
+      ["outDown", "Slide out down", "/↓", 4]
+    ]
+  },
+  {
+    "scope": "guitar",
+    "key": "slideInType",
+    "label": "Slide in",
+    "choices": [
+      ["inLow", "From below", "/", 1],
+      ["inHigh", "From above", "\\", 2]
+    ]
+  },
+  {
+    "scope": "guitar",
+    "key": "bend",
+    "label": "Bend",
+    "choices": [
+      ["half", "Half step", "½", 2],
+      ["full", "Whole step", "B", 4],
+      ["bendRelease", "Bend & release", "BR", 4]
+    ]
+  },
+  {
+    "scope": "note",
+    "key": "vibrato",
+    "label": "Vibrato",
+    "choices": [
+      ["vib", "Vibrato", "~", 1],
+      ["wide", "Wide vibrato", "≈", 2]
+    ]
+  },
+  {
+    "scope": "guitar",
+    "key": "isHammerPullOrigin",
+    "label": "Hammer-on / pull-off",
+    "choices": [["hp", "Hammer-on / pull-off", "H/P", true]]
+  },
+  {
+    "scope": "guitar",
+    "key": "isPalmMute",
+    "label": "Palm mute",
+    "choices": [["pm", "Palm mute", "PM", true]]
+  },
+  {
+    "scope": "guitar",
+    "key": "isLetRing",
+    "label": "Let ring",
+    "choices": [["ring", "Let ring", "LR", true]]
+  },
+  {
+    "scope": "guitar",
+    "key": "isDead",
+    "label": "Dead note",
+    "choices": [["dead", "Dead note", "×", true]]
+  },
+  {
+    "scope": "guitar",
+    "key": "isLeftHandTapped",
+    "label": "Left-hand tap",
+    "choices": [["lhTap", "Left-hand tap", "LH", true]]
+  },
+  {
+    "scope": "guitar",
+    "key": "harmonicType",
+    "label": "Harmonic",
+    "choices": [
+      ["natural", "Natural", "NH", 1],
+      ["artificial", "Artificial", "AH", 2],
+      ["pinch", "Pinch", "PH", 3],
+      ["tapHarm", "Tapped", "TH", 4]
+    ]
+  },
+  {
+    "scope": "note",
+    "key": "isGhost",
+    "label": "Ghost note",
+    "choices": [["ghost", "Ghost note", "( )", true]]
+  },
+  {
+    "scope": "note",
+    "key": "isStaccato",
+    "label": "Staccato",
+    "choices": [["short", "Staccato", "·", true]]
+  },
+  {
+    "scope": "note",
+    "key": "accentuated",
+    "label": "Accent",
+    "choices": [
+      ["accent", "Accent", ">", 1],
+      ["heavy", "Heavy accent", "^", 2],
+      ["tenuto", "Tenuto", "–", 3]
+    ]
+  },
+  {
+    "scope": "beat",
+    "key": "pickStroke",
+    "label": "Pick direction",
+    "choices": [
+      ["pickDown", "Downstroke", "D↓", 2],
+      ["pickUp", "Upstroke", "U↑", 1]
+    ]
+  },
+  {
+    "scope": "beat",
+    "key": "brushType",
+    "label": "Strum / arpeggio",
+    "choices": [
+      ["down", "Strum down", "↓", 2],
+      ["up", "Strum up", "↑", 1],
+      ["arpDown", "Arpeggio down", "A↓", 4],
+      ["arpUp", "Arpeggio up", "A↑", 3]
+    ]
+  },
+  {
+    "scope": "beat",
+    "key": "slap",
+    "label": "Slap",
+    "choices": [["slap", "Slap", "S", true]]
+  },
+  {
+    "scope": "beat",
+    "key": "pop",
+    "label": "Pop",
+    "choices": [["pop", "Pop", "P", true]]
+  },
+  {
+    "scope": "beat",
+    "key": "tap",
+    "label": "Tap",
+    "choices": [["tap", "Tap", "T", true]]
+  },
+  {
+    "scope": "beat",
+    "key": "deadSlapped",
+    "label": "Muted slap",
+    "choices": [["chuck", "Muted slap", "X", true]]
+  },
+  {
+    "scope": "beat",
+    "key": "golpe",
+    "label": "Body percussion",
+    "choices": [
+      ["thumb", "Thumb hit", "GT", 1],
+      ["finger", "Finger hit", "GF", 2]
+    ]
+  },
+  {
+    "scope": "beat",
+    "key": "dynamics",
+    "label": "Dynamics",
+    "choices": [
+      ["ppp", "ppp", "ppp", 0],
+      ["pp", "pp", "pp", 1],
+      ["p", "p", "p", 2],
+      ["mp", "mp", "mp", 3],
+      ["mf", "mf", "mf", 4],
+      ["f", "f", "f", 5],
+      ["ff", "ff", "ff", 6],
+      ["fff", "fff", "fff", 7]
+    ]
+  },
+  {
+    "scope": "beat",
+    "key": "crescendo",
+    "label": "Volume",
+    "choices": [
+      ["cresc", "Crescendo", "<", 1],
+      ["decresc", "Diminuendo", ">", 2]
+    ]
+  },
+  {
+    "scope": "beat",
+    "key": "fade",
+    "label": "Fade",
+    "choices": [
+      ["fadeIn", "Fade in", "FI", 1],
+      ["fadeOut", "Fade out", "FO", 2],
+      ["swell", "Swell", "SW", 3]
+    ]
+  }
+]

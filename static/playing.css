@@ -1,0 +1,276 @@
+#seekRail {
+  position: relative;
+  min-width: 78px;
+  flex: 1;
+  height: 38px;
+  --progress: 0%;
+  isolation: isolate;
+  border-radius: 4px;
+}
+#wave {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.75;
+}
+
+#waveHead {
+  position: absolute;
+  height: 90%;
+  width: 2px;
+  top: 5%;
+  left: var(--progress);
+  background: var(--accent);
+  box-shadow: 0 0 0 1px #17243a;
+}
+#selectionBand {
+  position: absolute;
+  inset-block: 0;
+  min-width: 2px;
+  background: #ff895c33;
+  border-inline: 2px solid #ffa17c;
+}
+#tabsPage #seekRail #scrub {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: crosshair;
+}
+#seekRail:focus-within {
+  outline: 2px solid var(--accent);
+}
+#tabsPage .barTools {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#tabsPage .barTools button {
+  padding-inline: 9px;
+}
+#tabsPage .transport {
+  flex-wrap: wrap;
+}
+#sourcePanel .screen {
+  overflow: hidden;
+}
+#handZoom {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  color: white;
+  background: #101a2dc9;
+  font: 13px var(--mono);
+  min-height: 34px;
+}
+#sourcePanel #video {
+  touch-action: none;
+}
+#instruments {
+  flex: none;
+  min-width: 0;
+}
+#instruments:has(#neck[hidden]):has(#precisionTools[hidden]) {
+  display: none;
+}
+#precisionTools {
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--line);
+  background: #f8fafd;
+}
+.toolsLine,
+#neck > div,
+.toolsLine label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+#instruments button,
+#instruments input,
+#instruments select {
+  font-size: 13px;
+  min-height: 30px;
+  padding: 2px 9px;
+}
+#instruments input[type="range"] {
+  width: 90px;
+  padding: 0;
+  accent-color: var(--hot);
+}
+#offsetMs {
+  width: 66px;
+}
+#exact,
+#abLabel {
+  font: 12px var(--mono);
+}
+#instruments button[aria-pressed="true"] {
+  color: var(--hot);
+  background: var(--wash);
+}
+#neck {
+  background: #15253b;
+  color: white;
+  padding: 2px 12px 6px;
+}
+#neck > div {
+  justify-content: space-between;
+}
+#nowNotes {
+  overflow: hidden;
+  white-space: pre;
+  text-overflow: ellipsis;
+  max-width: 70%;
+  color: #ffb59b;
+  font: 12px var(--mono);
+}
+#strings {
+  display: block;
+  width: 100%;
+  height: clamp(112px, 17vh, 164px);
+}
+body.stage #tabsPage .desk {
+  grid-template-rows: auto auto minmax(0, 1fr);
+}
+body.stage #tabsPage #instruments {
+  grid-area: 2/1;
+}
+body.stage #tabsPage .desk #viewport {
+  grid-area: 3/1;
+}
+body.stage #tabsPage:has(#instruments :not([hidden])) .desk {
+  min-height: 0;
+}
+body.stage #tabsPage:has(#neck:not([hidden])) {
+  --neck-h: calc(clamp(112px, 17vh, 164px) + 38px);
+}
+body.stage #tabsPage:has(#precisionTools:not([hidden])) {
+  --tools-h: 76px;
+}
+body.stage #tabsPage {
+  grid-template-rows: minmax(90px, 1fr) auto min(
+      calc(100dvh - 185px),
+      calc(
+        var(--score-h, clamp(235px, 31dvh, 330px)) + var(--neck-h, 0px) +
+          var(--tools-h, 0px)
+      )
+    );
+}
+body.stage #tabsPage:has(#neck:not([hidden])) #grip {
+  display: none;
+}
+@media (max-height: 740px), (max-width: 880px) {
+  #instruments {
+    max-height: 34vh;
+    overflow: auto;
+  }
+  #tabsPage .barTools #liveBeat {
+    display: none;
+  }
+  #tabsPage .transport #metro {
+    font-size: 0;
+    gap: 0;
+  }
+  #tabsPage .barTools {
+    padding: 4px;
+  }
+}
+
+#aiPoints {
+  max-height: 155px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.pointRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  margin: 4px 0;
+  background: #f4f6fa;
+  padding: 4px;
+  border-radius: 8px;
+}
+#assistant .pointRow button {
+  font-size: 11px;
+  padding: 3px;
+  text-align: left;
+  justify-content: flex-start;
+}
+.pointRow input {
+  grid-column: 1/-1;
+  width: 100%;
+  border: 1px solid var(--line);
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 7px;
+}
+#assistant #dictate {
+  font-size: 12px;
+}
+#assistant .aiFooter {
+  flex-wrap: wrap;
+}
+#aiPrivacy {
+  flex: 1;
+}
+#precisionTools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+}
+#quickTone,
+#offsetMs {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#feedback .momentLinks small {
+  align-self: center;
+  color: var(--hot);
+  font-size: 13px;
+  font-weight: 700;
+}
+@media (min-width: 1200px) {
+  body.stage #tabsPage:has(#precisionTools:not([hidden])) {
+    --tools-h: 43px;
+  }
+}
+#strings {
+  cursor: crosshair;
+}
+#markPins i {
+  position: absolute;
+  top: -2px;
+  border-inline: 4px solid transparent;
+  border-top: 6px solid #ffc55c;
+  transform: translateX(-4px);
+}
+#hoverTime {
+  position: absolute;
+  bottom: 100%;
+  padding: 5px 8px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  font: 12px var(--mono);
+  background: #17243a;
+  color: white;
+  z-index: 5;
+  pointer-events: none;
+}
+#tabsPage .barTools #display {
+  font-weight: 650;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background-color: white;
+  min-height: 36px;
+  color: var(--ink);
+  padding-left: 10px;
+}
+body.stage #tabsPage:has(#display option[value="both"]:checked) {
+  --score-h: clamp(345px, 42dvh, 445px);
+}

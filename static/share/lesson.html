@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; style-src 'unsafe-inline'; font-src blob: data:; img-src blob: data:; worker-src blob:; media-src blob: data:; connect-src blob: data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Songestra · Offline lesson</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui;color:#17243a;background:#edf1f7}main{max-width:1280px;margin:auto;padding:20px}header,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;margin-bottom:16px}h1{font-size:clamp(20px,3vw,32px);margin:0;overflow-wrap:anywhere}b{color:#b43d21}select,button{padding:9px 13px;background:#fff;border:1px solid #dfe4ec;border-radius:10px;font:inherit;color:inherit;cursor:pointer;max-width:100%}button:disabled{opacity:.55}.row{position:sticky;top:0;z-index:3;padding:10px 14px;background:#17243a;color:white;border-radius:13px}.row button,.row select{color:#17243a}#play,button[aria-pressed=true]{background:#ff895f;border-color:transparent}input{flex:1;min-width:100px;accent-color:#ff895f}#sheet{background:white;border-radius:14px;overflow:auto;max-height:68vh;position:relative}#head{background:#e75832;position:absolute;width:3px;pointer-events:none}#status{margin:12px 0;color:#465977}video{display:block;width:100%;height:min(40vh,460px);background:#101a2d;border-radius:14px;margin-bottom:10px}video[hidden],[hidden]{display:none!important}.at-cursor-beat,.at-cursor-bar{display:none}details{margin-top:16px;font-size:12px}pre{white-space:pre-wrap;overflow-wrap:anywhere}.controls{margin:12px 0;display:flex;flex-wrap:wrap;gap:6px}
+</style></head>
+<body><main><header><div><b>Songestra</b><h1 id="song"></h1></div><select id="tracks" aria-label="Track"></select></header>
+<video id="film" playsinline hidden preload="metadata"></video>
+<div class="row"><button id="restart" aria-label="Restart">↤</button><button id="play" disabled>Play</button><span id="bar"></span><input id="seek" aria-label="Position" type="range" min="0" max="10000" value="0">
+<select id="source" aria-label="Audio source" hidden><option>Original</option><option>Synth</option></select>
+<select id="rate" aria-label="Playback speed"><option>0.25×</option><option>0.5×</option><option>0.75×</option><option selected>1×</option><option>1.25×</option></select>
+<button id="loop" aria-pressed="false">Loop</button></div>
+<div class="controls"><select id="display" aria-label="Notation"><option value="tab">Tab only</option><option value="both">Notes + tab</option><option value="notes">Notes only</option></select> <button id="solo" aria-pressed="false">Solo</button> <button id="click" aria-pressed="false">Metronome</button> <button id="gp">Save GP file</button></div>
+<div id="status">Loading the embedded score…</div>
+<div id="sheet"><div id="score"></div><div id="head" hidden></div></div>
+<details><summary>About this offline lesson · licenses</summary><pre id="credits"></pre></details>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script id="assets" type="application/json">__ASSETS__</script>
+<script id="movie" type="text/plain">__VIDEO__</script>
+<script>__SCRIPT__</script></body></html>

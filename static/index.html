@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Songestra — Guitar studio</title>
+  <link rel="icon" href="/icon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/studio.css" /><link
+    rel="stylesheet"
+    href="/practice.css"
+  />
+  <link rel="stylesheet" href="/queue.css" />
+  <script defer src="/alphatab/alphaTab.min.js"></script>
+  <link rel="stylesheet" href="/songs.css" />
+  <link rel="stylesheet" href="/controls.css" /><link
+    rel="stylesheet"
+    href="/stage.css"
+  />
+  <link rel="stylesheet" href="/ai/ask.css" />
+  <link rel="stylesheet" href="/playing.css" />
+  <script type="module" src="/app.js"></script>
+  <header>
+    <nav>
+      <a class="brand" href="/"
+        ><svg viewBox="0 0 44 44" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M3 11Q5 1 22 2T41 11C43 23 29 42 22 42S0 23 3 11"
+          />
+          <path
+            stroke="white"
+            fill="none"
+            stroke-width="3"
+            stroke-linecap="round"
+            d="M11 18v4m5-9v13m6-17v21m6-16v11m5-8v4"
+          /></svg
+        >Songestra</a
+      >
+      <button id="lib" class="selected" data-i="library">Library</button>
+      <button id="currentSong" data-i="music-2" hidden>Player</button>
+      <button id="queue" data-i="list-music" aria-label="Queue">
+        Queue<span id="queueCount" hidden></span>
+      </button>
+      <button
+        id="help"
+        data-i="keyboard"
+        aria-label="Help and system check"
+        title="Help and system check"
+      ></button>
+      <button id="account" class="outline">Account</button>
+    </nav>
+  </header>
+  <dialog id="queuePanel" aria-labelledby="queueTitle">
+    <div class="queueHead">
+      <div class="line">
+        <h2 id="queueTitle">Queue</h2>
+        <button id="queueClose" aria-label="Close queue" data-i="x"></button>
+      </div>
+      <div id="queueSummary"></div>
+      <label id="alertControl" hidden
+        ><input type="checkbox" id="alerts" />Notify me on macOS</label
+      >
+      <small id="alertInfo"></small>
+      <p id="queueMessage" role="status"></p>
+    </div>
+    <div id="jobList"></div>
+    <p class="queueFooter">
+      You can minimize Songestra and keep practicing. Keep the app running until
+      the queue finishes.
+    </p>
+  </dialog>
+  <div id="jobToast" role="status" hidden></div>
+  <main>
+    <div id="notice" role="status" hidden></div>
+    <section id="home">
+      <div class="studioTitle">
+        <h1>My library</h1>
+        <div class="row">
+          <button id="newTab" data-i="plus">New score</button
+          ><button id="openTab" class="outline" data-i="folder-open">
+            Open tabs</button
+          ><button id="transcribe" class="primary" data-i="video">
+            Transcribe video
+          </button>
+        </div>
+      </div>
+      <input
+        hidden
+        id="tabFile"
+        type="file"
+        accept=".gp,.gp3,.gp4,.gp5,.gpx,.xml,.musicxml,.mxl,.alphatex,.txt,.cap,.capx"
+      />
+      <div id="resume" hidden></div>
+      <div class="catalogTools">
+        <div class="row" id="filters">
+          <button id="allSongs" aria-pressed="true">Songs</button
+          ><button id="recordings" aria-pressed="false">Recordings</button>
+        </div>
+        <input
+          id="librarySearch"
+          type="search"
+          aria-label="Search library"
+          placeholder="Search title or artist"
+        />
+      </div>
+      <div id="catalog"></div>
+      <div id="samples">
+        <h2>Try a study</h2>
+        <div id="examples"></div>
+      </div>
+    </section>
+    <section id="tabsPage" hidden>
+      <div class="trail">
+        <button id="backHome">‹ Library</button><span id="saveState"></span
+        ><button id="history" data-i="clock">Takes</button>
+      </div>
+      <div class="studioTitle">
+        <div>
+          <h1 id="song">Amber Skies</h1>
+          <span id="details"></span>
+        </div>
+        <div class="row">
+          <button
+            id="showVideo"
+            hidden
+            class="outline"
+            data-i="video"
+            aria-pressed="true"
+          >
+            Hide video
+          </button>
+          <button id="export" data-i="download" class="outline">Export</button>
+          <button
+            id="practice"
+            class="outline"
+            data-i="repeat-2"
+            aria-pressed="false"
+          >
+            Practice
+          </button>
+          <button
+            id="askAI"
+            data-i="sparkles"
+            aria-expanded="false"
+            aria-controls="assistant"
+            title="Ask AI (⌘J)"
+          >
+            Ask AI
+          </button>
+          <button id="lastTake" hidden></button>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="record" aria-expanded="false">Record</button>
+        <button
+          id="rewind"
+          data-i="chevrons-left"
+          aria-label="Restart"
+        ></button>
+        <button id="tabPlay" data-i="play" aria-label="Play" disabled></button>
+        <span id="clock">0:00</span>
+        <div id="seekRail">
+          <span id="markPins"></span><output id="hoverTime" hidden></output
+          ><canvas id="wave"></canvas>
+          <div id="selectionBand" hidden></div>
+          <i id="waveHead"></i>
+          <input
+            id="scrub"
+            aria-label="Playback position"
+            type="range"
+            min="0"
+            max="10000"
+            value="0"
+          />
+        </div>
+        <span id="total">0:00</span>
+        <select id="soundSource" hidden aria-label="Playback source">
+          <option value="original">Original</option>
+          <option value="tabs">Synth</option>
+          <option value="mix">Mix</option>
+        </select>
+        <select id="tabSpeed" aria-label="Playback speed">
+          <option>0.25×</option>
+          <option>0.5×</option>
+          <option>0.65×</option>
+          <option>0.75×</option>
+          <option>0.9×</option>
+          <option selected>1×</option>
+          <option>1.25×</option>
+          <option>1.5×</option>
+          <option value="custom">Custom…</option>
+        </select>
+        <button
+          id="tabLoop"
+          data-i="repeat-2"
+          aria-label="Loop selected bars"
+          aria-pressed="false"
+        ></button>
+        <button
+          id="metro"
+          data-i="timer"
+          aria-label="Metronome"
+          aria-pressed="false"
+        >
+          Metronome
+        </button>
+        <label id="volumeStrip" title="Metronome and count-in volume"
+          ><input
+            id="metroLevel"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="65"
+            aria-label="Metronome volume"
+          /><output id="metroValue" for="metroLevel">65%</output></label
+        >
+        <button
+          id="clickSettings"
+          aria-label="Metronome settings and tap tempo"
+          data-i="sliders-horizontal"
+        ></button>
+        <button
+          id="songInfo"
+          data-i="settings-2"
+          aria-label="Song title and tempo"
+        ></button>
+      </div>
+      <div class="work">
+        <div class="rail">
+          <section id="takeNote" hidden aria-live="polite">
+            <div>
+              <strong></strong
+              ><button
+                id="dismissNote"
+                data-i="x"
+                aria-label="Dismiss feedback"
+              ></button>
+            </div>
+            <p></p>
+            <button id="focusNote"></button
+            ><button id="readNote">Full review</button>
+          </section>
+          <section id="self" hidden>
+            <div class="lens">
+              <video id="selfView" muted playsinline></video
+              ><span id="takeTime">You</span>
+              <button
+                id="moveCamera"
+                data-i="chevrons-left"
+                aria-label="Move camera to other side"
+              ></button
+              ><button
+                id="cancelCamera"
+                data-i="x"
+                aria-label="Close camera"
+              ></button>
+            </div>
+            <div id="setupTake">
+              <strong id="takeRange"></strong>
+              <label
+                ><input id="autoReview" type="checkbox" checked /> AI feedback
+                after recording</label
+              >
+              <small id="consent"></small
+              ><label id="includeGuide" hidden
+                ><input type="checkbox" id="reviewSource" />Compare with
+                original video</label
+              >
+              <label
+                ><input id="leadTake" type="checkbox" checked /> One-bar
+                count-in</label
+              >
+              <button id="startTake" class="primary">Start recording</button>
+              <input
+                id="file"
+                hidden
+                type="file"
+                accept="video/*,.mov,.mp4,.webm,.mkv"
+              />
+              <button id="chooseTake" data-i="upload">Import take</button>
+            </div>
+          </section>
+          <section id="sourcePanel" hidden>
+            <div class="screen">
+              <div id="nowPlaying">
+                <b id="stageTitle"></b><span id="stageTuning"></span
+                ><button id="stageTake" hidden></button>
+              </div>
+              <video
+                id="video"
+                preload="metadata"
+                playsinline
+                aria-label="Original performance"
+              ></video
+              ><button id="handZoom" aria-label="Zoom in on hands">1×</button
+              ><button
+                id="expand"
+                data-i="maximize"
+                aria-label="Full screen with tabs"
+              ></button>
+            </div>
+            <div class="line">
+              <span id="cue"></span
+              ><button
+                id="syncMark"
+                data-i="timer"
+                aria-label="Adjust bar timing"
+              ></button>
+            </div>
+          </section>
+          <aside id="practicePanel" hidden>
+            <div class="line">
+              <h2>Practice</h2>
+              <button
+                id="exitPractice"
+                data-i="x"
+                aria-label="End practice"
+              ></button>
+            </div>
+            <div id="sessionSettings">
+              <label>My part<select id="practiceTrack"></select></label>
+              <div class="barRange">
+                <label
+                  >First bar<input
+                    id="firstBar"
+                    type="number"
+                    min="1"
+                    value="1" /></label
+                ><label
+                  >Last bar<input id="lastBar" type="number" min="1" value="1"
+                /></label>
+              </div>
+              <label
+                >Play along with<select id="backing">
+                  <option value="all">Current mix</option>
+                  <option value="backing">Other parts only</option>
+                  <option value="silent">Click only</option>
+                </select></label
+              >
+              <label class="tickOption"
+                ><input type="checkbox" id="countIn" checked />One-bar
+                count-in</label
+              >
+              <button id="rehearse" class="outline" data-i="repeat-2">
+                Rehearse range
+              </button>
+            </div>
+            <p id="practiceHint">
+              Choose a part and loop the bars you want to learn.
+            </p>
+          </aside>
+          <aside id="trackPanel">
+            <div class="line">
+              <h2>Tracks</h2>
+              <button
+                id="addTrack"
+                data-i="plus"
+                aria-label="Add track"
+              ></button>
+            </div>
+            <ul id="tracks"></ul>
+            <button id="addDrums" class="outline" data-i="plus">
+              Drum kit
+            </button>
+            <button class="outline" id="arrangeTabs" data-i="music-2">
+              Merge / split
+            </button>
+            <div class="line">
+              <button id="rename">Rename</button
+              ><button
+                id="removeTrack"
+                data-i="trash-2"
+                aria-label="Remove selected track"
+              ></button>
+            </div>
+            <p>
+              Check tracks to display them together. Use M to mute and S to
+              solo.
+            </p>
+          </aside>
+        </div>
+        <div class="desk">
+          <div class="barTools">
+            <div class="barNav">
+              <button
+                id="prevBar"
+                data-i="step-back"
+                aria-label="Previous bar"
+              ></button>
+              <label
+                >Bar
+                <input
+                  id="barNumber"
+                  type="number"
+                  step="1"
+                  min="1"
+                  value="1"
+                  aria-label="Go to bar" />
+                <span id="barTotal"></span
+              ></label>
+              <button
+                id="nextBar"
+                data-i="step-forward"
+                aria-label="Next bar"
+              ></button>
+            </div>
+            <button
+              id="oneBar"
+              data-i="repeat-1"
+              aria-pressed="false"
+              title="Limit playback to this bar"
+            >
+              One bar
+            </button>
+            <button id="follow" data-i="locate-fixed" aria-pressed="true">
+              Follow
+            </button>
+            <select id="display" aria-label="Notation">
+              <option value="tab">Tab only</option>
+              <option value="both">Notes + tab</option>
+              <option value="notes">Notes only</option>
+            </select>
+            <button id="fretboard" aria-pressed="false">Fretboard</button>
+            <button
+              id="precision"
+              data-i="sliders-horizontal"
+              aria-pressed="false"
+              aria-label="Precision playback and sound"
+            ></button>
+            <button id="markMoment" data-i="sparkles" title="Check this moment">
+              Check
+            </button>
+            <span id="liveBeat"></span
+            ><span id="lead" role="status" hidden></span>
+          </div>
+          <section id="instruments">
+            <div id="precisionTools" hidden>
+              <div class="toolsLine">
+                <button id="backTwo" title="Back two seconds">−2s</button>
+                <button id="frameBack" aria-label="Previous frame">‹</button>
+                <output id="exact">0:00.000</output>
+                <button id="frameNext" aria-label="Next frame">›</button>
+                <button id="aheadTwo" title="Forward two seconds">+2s</button>
+                <button id="pointA" title="Set loop start">A</button>
+                <button id="pointB" title="Set loop end">B</button>
+                <button
+                  id="clearAB"
+                  aria-label="Clear selection"
+                  data-i="x"
+                ></button>
+                <span id="abLabel"></span>
+              </div>
+              <div class="toolsLine">
+                <label id="balanceRow"
+                  >Video<input
+                    id="balance"
+                    aria-label="Mix balance"
+                    type="range"
+                    min="0"
+                    max="100"
+                    value="50"
+                  />Synth</label
+                >
+                <label id="offsetRow"
+                  >Sync
+                  <input
+                    id="offsetMs"
+                    type="number"
+                    step="10"
+                    min="-500"
+                    max="500"
+                    value="0"
+                  />ms</label
+                >
+                <select id="quickTone" aria-label="Guitar sound">
+                  <option value="">Track sound</option>
+                  <option value="25">Acoustic</option>
+                  <option value="27">Clean</option>
+                  <option value="29">Crunch</option>
+                  <option value="30">Distortion</option>
+                </select>
+                <label
+                  >Echo
+                  <input id="echo" type="range" min="0" max="75" value="0"
+                /></label>
+              </div>
+            </div>
+            <div id="neck" hidden>
+              <div>
+                <span id="nowNotes"></span
+                ><button id="noteNames" aria-pressed="false">Note names</button>
+              </div>
+              <canvas id="strings" aria-label="Live fretboard"></canvas>
+            </div>
+          </section>
+          <div class="row ribbon">
+            <button id="tune" data-i="sliders-horizontal">
+              <span id="tuneName">Tuning</span>
+            </button>
+            <button id="smaller" data-i="minus" aria-label="Zoom out"></button
+            ><button id="larger" data-i="plus" aria-label="Zoom in"></button>
+            <button id="techniques" class="outline">Techniques</button
+            ><button id="toggleEdit" data-i="pencil" aria-pressed="false">
+              Edit
+            </button>
+          </div>
+          <div id="editStrip" hidden>
+            <div id="editTools"></div>
+            <div id="position"></div>
+          </div>
+          <aside id="grip" hidden>
+            <strong></strong>
+            <div></div>
+            <small></small>
+          </aside>
+          <div id="viewport" tabindex="0" aria-label="Score">
+            <div id="notation"></div>
+            <div id="caret" hidden></div>
+            <div id="measure" hidden></div>
+            <div id="playhead" hidden></div>
+          </div>
+        </div>
+        <section id="assistant" hidden aria-label="Ask AI">
+          <div class="aiHeader">
+            <b data-i="sparkles">Ask AI</b
+            ><button
+              id="clearAI"
+              data-i="trash-2"
+              aria-label="Clear conversation"
+            ></button
+            ><button id="closeAI" data-i="x" aria-label="Close Ask AI"></button>
+          </div>
+          <div id="messages" role="log" aria-live="polite"></div>
+          <form id="askForm">
+            <div class="context">
+              <span id="aiSelection"></span
+              ><button
+                type="button"
+                id="attachAI"
+                data-i="video"
+                aria-label="Attach video or takes"
+              ></button>
+            </div>
+            <div id="aiPoints" hidden></div>
+            <div id="aiAttachments" hidden></div>
+            <textarea
+              id="question"
+              rows="2"
+              maxlength="6000"
+              placeholder="Ask about this passage…"
+              aria-label="Message AI"
+            ></textarea>
+            <div class="aiFooter">
+              <small id="aiPrivacy">Uses ChatGPT quota</small
+              ><button type="button" id="dictate">Dictate</button
+              ><button
+                id="sendAI"
+                data-i="send"
+                aria-label="Send message"
+                type="submit"
+              ></button
+              ><button id="stopAI" type="button" hidden>Stop</button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </section>
+    <section id="coachPage" hidden>
+      <button id="backSong">‹ Back to song</button>
+      <div class="studioTitle">
+        <h1 id="reviewTitle">Review take</h1>
+      </div>
+      <div id="target" hidden>
+        <div>
+          <strong id="targetTitle"></strong><small id="targetInfo"></small>
+        </div>
+        <div class="row">
+          <button id="discuss" hidden data-i="sparkles">Ask AI</button
+          ><button id="sourceVideo" class="outline" data-i="video">
+            Original video</button
+          ><button id="tryAgain" class="outline" data-i="repeat-2">
+            Practice again
+          </button>
+        </div>
+      </div>
+      <div class="lesson">
+        <div id="coachCapture">
+          <div class="line" id="compareHead">
+            <div id="compare" hidden>
+              <div class="row">
+                <button id="hearTake" aria-pressed="true">My take</button
+                ><button id="hearOriginal">Original</button>
+              </div>
+            </div>
+            <div id="reviewBar" hidden></div>
+          </div>
+          <div id="capturePanel">
+            <div class="preview">
+              <video id="take" playsinline></video
+              ><video id="comparisonVideo" playsinline controls hidden></video
+              ><span id="hint">Frame both hands and the fretboard</span>
+            </div>
+            <div class="row capture">
+              <button
+                id="review"
+                disabled
+                data-i="graduation-cap"
+                class="primary"
+              >
+                Get AI feedback
+              </button>
+            </div>
+          </div>
+          <label id="shareSource" hidden
+            ><input id="includeOriginal" type="checkbox" /> Include the original
+            performance in the comparison</label
+          >
+          <p id="privacy">
+            Preview locally. Get feedback shares your performance and the
+            selected tab part with Codex. Up to 10 minutes or 300 MB.
+          </p>
+        </div>
+        <div id="feedback">
+          <h2>Practice notes</h2>
+          <p>
+            Play a short passage twice. Keep both hands visible and let the last
+            note ring.
+          </p>
+          <p>
+            Your review will include timestamped observations, strengths and
+            exercises for your next session.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="modal">
+    <div class="line">
+      <h2 id="heading"></h2>
+      <button id="close" data-i="x" aria-label="Close"></button>
+    </div>
+    <div id="content"></div>
+  </dialog>
+</html>

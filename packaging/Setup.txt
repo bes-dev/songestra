@@ -1,0 +1,17 @@
+Songestra • desktop beta
+
+macOS 14.4+, Apple Silicon
+Drag Songestra into Applications. This beta is ad hoc signed and has not been notarized. Gatekeeper may block it. For the optional tools with Homebrew, use brew install ffmpeg yt-dlp node poppler.
+
+Windows x64
+Install the Microsoft Edge WebView2 Evergreen Runtime if missing. Extract the entire ZIP into a writable folder and run Songestra.exe. Keep WebView2Loader.dll and static beside it. This build is unsigned. Install the optional tools on PATH and restart the app. User files are under Local AppData / Songestra.
+
+Linux x64 and arm64
+Use Debian 13 or a compatible desktop environment with GTK 3 and WebKitGTK 4.1. Extract the tar.gz archive and run ./songestra inside the extracted folder. Keep static beside the binary. The user library lives in XDG_DATA_HOME/Songestra (normally ~/.local/share/Songestra).
+Example Debian packages
+sudo apt install libwebkit2gtk-4.1-0 libgtk-3-0 gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-gl
+For optional tools, install ffmpeg, yt-dlp, nodejs, npm and poppler-utils. Use an up-to-date Node.js and yt-dlp release.
+
+Optional features on all platforms
+Recording and video conversion require FFmpeg with libx264. YouTube also uses yt-dlp and Node.js. PDF input uses Poppler. Open Help → System check to see what the app detects.
+AI requires Node.js and npm. Install with npm install -g @openai/codex @agentclientprotocol/codex-acp. Sign in with ChatGPT in Account. The account must have access to gpt-6.3-astra. Check your quota before use. Model availability can vary. OS or browser dictation may require speech recognition permissions.

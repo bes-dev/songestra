@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Songestra — Learn the songs you love</title>
+<meta name="description" content="Play guitar tabs with the original recording. Learn one phrase at a time, record a take, and get feedback on your playing.">
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="site.css"></head>
+<body>
+<header><nav><a href="#" class="logo"><img src="icon.svg" width="38" height="38" alt="">Songestra</a><a href="#practice">How it works</a><a href="#setup">Setup</a><a class="button" href="#downloads">Download ↓</a></nav></header>
+<main>
+<section id="hero"><div class="copy">
+<p class="label"><span></span> Desktop beta · __VERSION__</p>
+<h1>Take a song<br>apart. <em>Play it<br>your way.</em></h1>
+<p>Turn a performance into guitar tabs. Slow down the tricky bars, see the fingering and play along with the original.</p>
+<div class="links"><a class="button" href="#downloads">Get Songestra ↓</a><a href="lesson.html">▶ Try a lesson</a></div>
+<small>macOS · Windows · Linux</small>
+</div>
+<a class="preview" href="lesson.html" aria-label="Open the Amber Skies lesson"><img alt="Songestra showing the video, waveform, fretboard and guitar tab for Amber Skies" width="1440" height="813" src="player.png"></a></section>
+<section id="practice">
+<p class="label">In the studio</p>
+<h2>From the first listen to your own take.</h2>
+<div class="grid">
+<article><b>01</b><h3>Find your part</h3><p>Open a score or ask AI to transcribe a video. Choose a part and audition edits before committing them.</p></article>
+<article><b>02</b><h3>Work on a phrase</h3><p>Loop a passage. Blend the original performance with the synth. Mark a moment to check a slide, bend or note with AI.</p></article>
+<article><b>03</b><h3>Record and share</h3><p>Record a take against the score. Get optional feedback or share a self-contained HTML lesson that opens in a browser.</p></article>
+</div>
+<a download href="lesson.html">Download the offline example ↓</a>
+</section>
+<section id="downloads"><p class="label">Direct downloads</p><h2>Choose your computer.</h2><p>Early test builds for desktop. Read the platform notes before installing. Each file has a SHA-256 checksum.</p>
+<div class="files">__DOWNLOADS__</div>
+</section>
+<section id="setup"><h2>Setting up Songestra</h2>
+<details open><summary>What works offline?</summary><p>Open scores, edit parts, listen, slow down, loop and export GP, PDF, MIDI or HTML. No account is needed for these features. An exported HTML file includes the parts and sounds. It only includes the video when you select it.</p></details>
+<details><summary>What do I need for recording, video and AI?</summary><p>Open Help → System check to see which tools are available. For recording and conversion install FFmpeg with libx264. For YouTube, install yt-dlp and Node.js. PDF input uses Poppler. Only use sources you have permission to process and share.</p><p>Transcription, Ask AI and coaching require Codex CLI, codex-acp, Node.js, a ChatGPT sign-in and access to gpt-6.3-astra. Check your quota in Account. See the <a href="setup.txt">installation guide</a>.</p></details>
+<details><summary>Which files leave my device?</summary><p>Your library and drafts are local. AI requests send relevant material for processing. Clear AI feedback before recording to save a take locally. For dictation, speech recognition may use your browser or OS provider. <a href="privacy.txt">Privacy details</a></p></details>
+</section></main>
+<footer><span>Songestra · __VERSION__</span><a href="privacy.txt">Privacy</a><a href="OFL.txt">Font license</a></footer>
+</body></html>

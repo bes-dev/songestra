@@ -1,0 +1,309 @@
+#queue {
+  gap: 7px;
+  position: relative;
+}
+#queueCount {
+  font-size: 12px;
+  min-width: 20px;
+  line-height: 20px;
+  background: var(--ink);
+  color: white;
+  border-radius: 20px;
+  padding: 0 6px;
+}
+#queueCount.finished {
+  background: #187b5f;
+}
+#queuePanel {
+  box-sizing: border-box;
+  margin: 0 0 0 auto;
+  padding: 0 24px 24px;
+  width: min(488px, 100%);
+  height: 100dvh;
+  max-height: 100dvh;
+  border: 0;
+  border-radius: 18px 0 0 18px;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--ink);
+}
+#queuePanel::backdrop {
+  background: #0b152d55;
+}
+.queueHead {
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  padding: 22px 0 12px;
+  z-index: 1;
+  border-bottom: 1px solid var(--line);
+}
+.queueHead h2 {
+  font-size: 26px;
+}
+#alertControl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+#alerts {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--hot);
+}
+.queueFooter,
+#queuePanel small,
+#queueSummary {
+  font-size: 13px;
+  color: var(--muted);
+}
+#queueMessage,
+.sourceError {
+  color: var(--hot);
+}
+#queuePanel :empty:not(svg, button, use, input),
+.sourceError:empty {
+  display: none;
+}
+#jobList h3 {
+  margin: 22px 0 12px;
+  font-size: 16px;
+}
+.job {
+  padding: 16px 18px;
+  margin: 12px 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+.job .line {
+  align-items: flex-start;
+}
+.job small {
+  display: block;
+  margin: 6px 0;
+}
+.job p,
+.job details {
+  font-size: 14px;
+  margin: 10px 0;
+  line-height: 1.55;
+}
+.job summary {
+  cursor: pointer;
+  color: var(--muted);
+}
+.jobState {
+  white-space: nowrap;
+  font-size: 12px;
+  padding: 4px 9px;
+  border-radius: 12px;
+  color: var(--muted);
+  background: var(--bg);
+}
+.working .jobState,
+.failed .jobState {
+  background: var(--wash);
+  color: var(--hot);
+}
+.done .jobState {
+  background: #e5f6ef;
+  color: #116048;
+}
+.jobActivity {
+  padding: 9px 0 0;
+  font-size: 14px;
+  border-top: 1px solid var(--line);
+  margin-top: 12px;
+}
+.jobActivity b {
+  font-weight: 750;
+}
+.job button {
+  font-size: 14px;
+  min-height: 36px;
+  background: var(--bg);
+}
+.job button:hover {
+  background: var(--wash);
+  color: var(--hot);
+}
+.jobError,
+.job .danger {
+  color: var(--hot);
+}
+#jobToast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 20;
+  background: var(--ink);
+  color: white;
+  border-radius: 14px;
+  box-shadow: 0 12px 44px #11213d40;
+  padding: 10px 12px 10px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: min(470px, 90vw);
+  font-size: 14px;
+}
+#jobToast span,
+.sourceRow strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#jobToast button {
+  color: var(--night);
+  background: var(--accent);
+  flex-shrink: 0;
+  min-height: 38px;
+}
+body.taking #jobToast {
+  display: none;
+}
+#modal:has(.sourceDrop) {
+  width: min(600px, 96%);
+  max-height: 94vh;
+}
+#content:has(.sourceDrop) input,
+#content textarea,
+#content #batchMode {
+  padding: 12px;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+#content:has(.sourceDrop) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sourceDrop {
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 12px;
+}
+.sourceDrop.over {
+  outline: 2px solid var(--accent);
+}
+.sourceDrop .row {
+  gap: 5px;
+}
+.sourceDrop button {
+  font-size: 13px;
+  padding: 0 8px;
+  white-space: nowrap;
+}
+.sourceDrop button:hover {
+  background: white;
+}
+.sourceList {
+  max-height: 235px;
+  overflow: auto;
+}
+.sourceRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 8px;
+  padding: 4px 0 9px;
+}
+.sourceRow > div {
+  flex: 1;
+  min-width: 0;
+}
+.sourceRow strong,
+.sourceRow small {
+  display: block;
+}
+.sourceRow small,
+#content:has(.sourceDrop) > small:not(.sourceError) {
+  font-size: 13px;
+  color: var(--muted);
+}
+.sourceRow:first-child small {
+  color: var(--hot);
+}
+#addSources {
+  min-height: 56px;
+}
+#source {
+  gap: 12px;
+}
+@media (max-width: 980px) {
+  nav {
+    gap: 2px;
+  }
+  .brand {
+    margin-right: 5px;
+  }
+  #queueCount {
+    position: absolute;
+    top: -3px;
+    right: -4px;
+  }
+  nav button:not(#account) {
+    gap: 0;
+    font-size: 0;
+  }
+}
+@media (max-width: 760px) {
+  #source > button {
+    flex: 1;
+    height: 44px;
+    min-height: 44px;
+    font-size: 13px;
+  }
+  #queuePanel {
+    padding: 0 16px 16px;
+  }
+  .sourceDrop .row {
+    flex-wrap: wrap;
+  }
+  .sourceDrop .row input {
+    flex-basis: 100%;
+  }
+}
+.sourceDrop .row button {
+  flex: none;
+  padding: 0 10px;
+  gap: 6px;
+}
+.sourceDrop .row input {
+  flex: 1;
+}
+.sourceRow button {
+  flex: none;
+}
+.sourceDrop .row {
+  flex-wrap: wrap;
+}
+@media (min-width: 761px) {
+  #videoPage > .studioTitle {
+    margin: 18px 0 12px;
+  }
+  #videoPage > .studioTitle h1 {
+    font-size: 24px;
+  }
+  #source {
+    margin: 12px 0 18px;
+  }
+  #parts {
+    padding: 6px 12px;
+    margin: 12px 0 0;
+  }
+  #paper > .tools {
+    padding: 10px 24px;
+  }
+}

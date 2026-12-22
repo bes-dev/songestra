@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
+<key>CFBundleName</key><string>Songestra</string>
+<key>CFBundleIdentifier</key><string>app.songestra.desktop</string>
+<key>CFBundleExecutable</key><string>Songestra</string>
+<key>CFBundleVersion</key><string>16</string>
+<key>CFBundleShortVersionString</key><string>0.11.2</string>
+<key>CFBundleDisplayName</key><string>Songestra</string>
+<key>LSMinimumSystemVersion</key><string>14.4</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleIconFile</key><string>AppIcon</string>
+<key>NSCameraUsageDescription</key><string>Record your playing for a guitar lesson. You choose when to submit the take.</string>
+<key>NSMicrophoneUsageDescription</key><string>Record guitar audio with your practice video.</string>
+<key>NSSpeechRecognitionUsageDescription</key><string>Transcribe comments about marked passages when you choose Dictate.</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSAppTransportSecurity</key><dict><key>NSAllowsLocalNetworking</key><true/></dict>
+</dict></plist>

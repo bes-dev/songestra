@@ -1,0 +1,11 @@
+Local data and online features
+
+Playing, editing and exporting local scores work offline. The app keeps tab drafts, playback settings and song chats in local WebKit storage. Source files, converted media, practice takes and reports are kept under ~/Library/Application Support/Songestra/data. A local server listens on the loopback interface. On Windows and Linux the data folder is Songestra in your local application data directory. The app uses a separate temporary working folder for AI conversations.
+
+Dictation may send speech to your browser or system recognition service. You can type instead. Marked video checks share short clips around your selected moments when you send a request. Selecting the original as an additional attachment shares the full recording.
+
+Opening the recording preview asks for camera and microphone access. Start recording saves a take locally. Record + analyze also requests feedback using Codex when connected. Clear AI feedback after recording before starting a take to keep the recording local. Original video comparison is optional.
+
+Transcribe, Ask AI and feedback use your Codex sign-in and ChatGPT quota. Text, selected media, score content and prior conversation context can be sent for processing. Ask AI sends attachments only when you choose Send. YouTube imports contact the video provider through yt-dlp. Use only material you are entitled to use.
+
+Clear chat removes local messages. You can remove saved songs and recordings separately from Library. Removing a local copy does not remove independent exports, recordings, or any data already processed by external services. For Codex data handling, review your account settings and https://openai.com/policies/privacy-policy/.

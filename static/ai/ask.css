@@ -1,0 +1,310 @@
+#tabsPage #askAI {
+  background: var(--ink);
+  color: white;
+  gap: 8px;
+}
+#askAI svg,
+.aiHeader svg {
+  color: #ff9979;
+}
+#tabsPage #askAI:hover,
+#tabsPage #askAI[aria-expanded="true"] {
+  background: #314968;
+}
+#assistant {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  font-size: 14px;
+  min-width: 0;
+}
+#assistant button {
+  padding: 6px 9px;
+  min-height: 34px;
+  font-size: 13px;
+}
+#assistant button:hover {
+  background: #edf1f7;
+}
+.aiHeader,
+.aiFooter,
+#assistant .context,
+.aiHeader b {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.aiHeader {
+  padding: 9px 10px 9px 17px;
+  border-bottom: 1px solid var(--line);
+}
+.aiHeader b {
+  font-size: 16px;
+  gap: 9px;
+  margin-right: auto;
+}
+.aiHeader b svg {
+  color: var(--hot);
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+}
+#messages {
+  padding: 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.aiWelcome {
+  margin: 12px 0;
+}
+.aiWelcome strong {
+  display: block;
+  font-size: 20px;
+  letter-spacing: -0.7px;
+  line-height: 1.24;
+  max-width: 230px;
+}
+.aiWelcome p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 10px 0 19px;
+}
+#assistant .aiWelcome button {
+  width: 100%;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  text-align: left;
+  border: 1px solid var(--line);
+  margin: 7px 0;
+  min-height: 41px;
+  padding: 8px 11px;
+}
+.aiWelcome button svg {
+  color: var(--muted);
+  flex: none;
+}
+.chatLine {
+  line-height: 1.6;
+  margin: 0 0 16px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chatLine.user {
+  background: #eff3f9;
+  padding: 10px 13px;
+  border-radius: 13px 13px 4px 13px;
+  margin-left: 12px;
+}
+.chatLine small {
+  display: block;
+  color: var(--muted);
+  margin-top: 5px;
+  font-weight: 600;
+}
+#messages .chatLine button {
+  background: var(--wash);
+  color: var(--hot);
+  margin: 10px 4px 0 0;
+  display: flex;
+}
+.chatLine.error {
+  color: var(--hot);
+}
+.thinking {
+  color: var(--muted);
+  font-size: 13px;
+}
+#askForm {
+  border: 1px solid #c9d3e2;
+  border-radius: 13px;
+  margin: 0 12px 12px;
+  min-width: 0;
+  padding: 4px 9px 8px;
+}
+#askForm:focus-within {
+  border-color: #788faa;
+  box-shadow: 0 0 0 3px #cbd9ee4d;
+}
+#assistant .context,
+.aiFooter {
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+#aiSelection {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#aiAttachments {
+  color: var(--hot);
+  font-size: 12px;
+  padding-bottom: 5px;
+}
+#assistant #question {
+  resize: none;
+  outline: none;
+  border: none;
+  background: transparent;
+  width: 100%;
+  line-height: 1.55;
+  font-size: 14px;
+  padding: 3px 0;
+  color: var(--ink);
+  box-shadow: none;
+}
+#assistant #sendAI {
+  background: var(--ink);
+  color: white;
+  width: 34px;
+}
+#assistant #sendAI:hover {
+  background: #334d72;
+}
+#aiPrivacy {
+  font-size: 11px;
+}
+#content .aiFile {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+}
+#content .aiFile input,
+.diffRow input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ink);
+  flex: none;
+}
+#modal:has(.aiReview) {
+  width: min(920px, 95vw);
+  max-height: 92dvh;
+}
+#modal:has(.aiReview) #content {
+  grid-template-columns: minmax(0, 1fr);
+}
+.aiReview {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.aiReview .row {
+  flex-wrap: wrap;
+}
+.compareScore {
+  position: relative;
+  max-height: 32dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.diffList {
+  max-height: 21dvh;
+  overflow: auto;
+}
+.diffRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  border-top: 1px solid var(--line);
+  padding: 8px 0;
+}
+.diffRow span {
+  font-size: 13px;
+  display: block;
+  padding: 5px 9px;
+  border-left: 3px solid;
+  margin-bottom: 3px;
+}
+.diffRow.excluded {
+  opacity: 0.6;
+}
+.diffRow .add {
+  color: #137549;
+}
+.diffRow .remove {
+  color: #a53629;
+}
+.diffRow .change {
+  color: #904509;
+}
+.changePin {
+  position: absolute;
+  background: #ed97252b;
+  border-radius: 4px;
+  pointer-events: none;
+}
+.changePin.add {
+  background: #1eb47829;
+}
+.changePin.remove {
+  background: #dd352d30;
+}
+.aiReview .discard {
+  margin-right: auto;
+}
+@media (min-width: 1160px) and (min-height: 620px) {
+  body:not(.stage) #tabsPage .work:has(#assistant:not([hidden])) {
+    grid-template-columns: clamp(225px, 19vw, 286px) minmax(0, 1fr) clamp(
+        300px,
+        24vw,
+        380px
+      );
+  }
+  #tabsPage .work:has(#assistant:not([hidden])) .ribbon {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  #tabsPage .work:has(#assistant:not([hidden])) .barTools {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 1159px), (max-height: 619px) {
+  #assistant {
+    position: fixed;
+    z-index: 18;
+    right: 12px;
+    top: 80px;
+    bottom: 15px;
+    width: min(375px, 95vw);
+    box-shadow: 0 12px 80px #132e4a36;
+  }
+}
+body.stage #assistant,
+body.taking #assistant {
+  display: none !important;
+}
+#askForm {
+  display: block;
+  width: auto;
+}
+#assistant #aiSelection {
+  display: block;
+  font-size: 12px;
+}
+#assistant .aiHeader button svg {
+  color: var(--muted);
+}
+#content .diffRow input[type="checkbox"] {
+  width: 17px;
+  padding: 0;
+  margin-top: 11px;
+}
+.compareScore .at-cursor-beat,
+.compareScore .at-cursor-bar {
+  display: none;
+}
+#assistant #question {
+  display: block;
+}

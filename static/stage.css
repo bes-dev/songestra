@@ -1,0 +1,452 @@
+#record {
+  order: 10;
+  gap: 8px;
+  color: white;
+  background: #ffffff10;
+  border: 1px solid #ffffff36;
+  min-width: 94px;
+}
+#record:before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ff705e;
+}
+#record:hover,
+#record[aria-expanded="true"] {
+  background: #ffffff24;
+}
+body.taking #record {
+  background: #bd342b;
+  pointer-events: auto;
+}
+body.taking #record:before {
+  border-radius: 2px;
+  background: white;
+}
+#self {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  margin-bottom: 12px;
+  overflow: hidden;
+  color: var(--night);
+  box-shadow: 0 6px 24px #17243a12;
+}
+.lens {
+  position: relative;
+  background: #121b2c;
+  aspect-ratio: 16/9;
+}
+#selfView {
+  object-fit: cover;
+  transform: scaleX(-1);
+  pointer-events: none;
+  inset: 0;
+}
+#takeTime,
+#cancelCamera {
+  position: absolute;
+  background: #0d192bd9;
+  color: white;
+  font-size: 12px;
+  border-radius: 9px;
+}
+#takeTime {
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 8px;
+  font-variant-numeric: tabular-nums;
+}
+.taking #takeTime {
+  background: #ad3028;
+}
+#cancelCamera {
+  right: 8px;
+  top: 8px;
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+}
+#setupTake {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  font-size: 13px;
+}
+#setupTake label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+  font-weight: 650;
+}
+#setupTake input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--night);
+}
+#setupTake small {
+  font-size: 12px;
+  color: #47576e;
+  line-height: 1.45;
+}
+#takeRange {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#lastTake,
+#stageTake {
+  color: var(--hot);
+  background: var(--wash);
+  font-size: 13px;
+}
+#nowPlaying {
+  display: none;
+}
+body.stage {
+  overflow: hidden;
+  background: #0b111c;
+}
+body.stage header,
+body.stage
+  #tabsPage
+  :is(
+    .trail,
+    .studioTitle,
+    .ribbon,
+    #editStrip,
+    #caret,
+    #practicePanel,
+    #trackPanel,
+    #songInfo,
+    #sourcePanel .line
+  ) {
+  display: none !important;
+}
+body.stage #tabsPage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto clamp(235px, 31dvh, 330px);
+  grid-template-columns: minmax(0, 1fr);
+  background: #0b111c;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+}
+body.stage #tabsPage :is(.work, .rail) {
+  display: contents;
+}
+body.stage #tabsPage #sourcePanel {
+  grid-row: 1;
+  align-self: stretch;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+}
+body.stage #tabsPage #sourcePanel .screen {
+  height: 100%;
+  width: 100%;
+  aspect-ratio: auto;
+  background: #0b111c;
+  max-height: none;
+}
+body.stage #tabsPage #video {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+body.stage #tabsPage #expand {
+  right: 18px;
+  bottom: 15px;
+  background: #192739dd;
+  border: 1px solid #ffffff38;
+}
+body.stage #tabsPage .transport {
+  grid-row: 2;
+  margin: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding-block: 8px;
+}
+body.stage #tabsPage .desk {
+  grid-row: 3;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  overflow: hidden;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: white;
+  min-height: 0;
+}
+body.stage #tabsPage .barTools {
+  grid-column: 1;
+  grid-row: 1;
+}
+body.stage #tabsPage .desk #viewport {
+  grid-area: 2/1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+body.stage #nowPlaying {
+  display: grid;
+  position: absolute;
+  z-index: 1;
+  top: 20px;
+  left: 22px;
+  gap: 6px;
+  color: white;
+  font-size: 15px;
+  max-width: 28vw;
+  text-shadow: 0 1px 5px #000;
+  pointer-events: none;
+}
+#nowPlaying b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#stageTuning {
+  color: #d0daea;
+  font-size: 13px;
+}
+#stageTake {
+  pointer-events: auto;
+  justify-self: start;
+}
+#grip {
+  grid-column: 2;
+  grid-row: 1/-1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  width: clamp(140px, 14vw, 208px);
+  border-left: 1px solid var(--line);
+  gap: 8px;
+}
+#grip strong {
+  font-size: 23px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#grip svg {
+  display: block;
+  width: 100%;
+  height: clamp(130px, 18dvh, 180px);
+  color: var(--night);
+  fill: currentColor;
+  stroke: none;
+  stroke-width: 1;
+  font: bold 13px Manrope;
+  text-anchor: middle;
+}
+body.stage #self {
+  position: fixed;
+  right: 18px;
+  top: 16px;
+  width: clamp(246px, 20vw, 320px);
+  max-height: calc(100dvh - 116px);
+  overflow: auto;
+  z-index: 4;
+  box-shadow: 0 6px 30px #0005;
+}
+body.stage.taking #self {
+  width: clamp(165px, 17vw, 290px);
+  border-color: #ffffff55;
+}
+@media (max-width: 1130px) {
+  #tabsPage .transport #metro {
+    font-size: 0;
+    gap: 0;
+  }
+  #tabsPage .transport #scrub {
+    min-width: 42px;
+  }
+}
+@media (max-width: 940px) {
+  #tabsPage .transport {
+    flex-wrap: wrap;
+  }
+  #tabsPage .transport #record {
+    min-width: 78px;
+    font-size: 13px;
+  }
+  body.stage #nowPlaying {
+    top: 10px;
+    left: 10px;
+  }
+}
+@media (max-width: 740px) {
+  #grip {
+    display: none;
+  }
+  body.stage #tabsPage .transport {
+    gap: 4px;
+    padding: 6px;
+  }
+  body.stage #tabsPage #self {
+    width: 220px;
+  }
+  body.stage.taking #tabsPage #self {
+    width: 130px;
+  }
+  body.stage #nowPlaying b,
+  body.stage #stageTuning {
+    display: none;
+  }
+}
+#grip {
+  padding: 0;
+  align-self: stretch;
+  border-radius: 0;
+  border-width: 0 0 0 1px;
+  gap: 4px;
+}
+#grip small {
+  color: var(--muted);
+  font-size: 12px;
+}
+#moveCamera {
+  display: none;
+}
+body.stage #moveCamera {
+  display: flex;
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  background: #0d192bd9;
+  color: white;
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+  opacity: 0;
+}
+body.stage #self:is(:hover, :focus-within) #moveCamera {
+  opacity: 1;
+}
+body.stage #self.left {
+  left: 18px;
+  right: auto;
+}
+#self.left #moveCamera svg {
+  transform: rotate(180deg);
+}
+body.stage:has(#self.left:not([hidden])) #nowPlaying {
+  left: auto;
+  right: 22px;
+}
+#takeNote {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: white;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+#takeNote > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#takeNote button {
+  font-size: 13px;
+  padding: 6px;
+  min-height: 34px;
+}
+#takeNote p {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 6px 0 10px;
+}
+#focusNote {
+  background: var(--wash);
+  color: var(--hot);
+}
+body.stage #takeNote {
+  position: fixed;
+  left: 18px;
+  top: 132px;
+  width: clamp(240px, 22vw, 340px);
+  max-height: calc(100dvh - 455px);
+  overflow: auto;
+  z-index: 3;
+}
+body.stage #notice:not([hidden]) {
+  position: fixed;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  max-width: 52vw;
+  pointer-events: none;
+}
+body.stage #jobToast {
+  bottom: auto;
+  top: 12px;
+  right: 12px;
+}
+body.stage:has(#takeNote:not([hidden])) #jobToast,
+body.stage:has(#self:not([hidden])) #jobToast {
+  display: none;
+}
+@media (max-width: 880px) {
+  body:not(.stage) #self {
+    position: fixed;
+    right: 14px;
+    top: 16px;
+    z-index: 6;
+    width: 240px;
+    max-height: 80vh;
+    overflow: auto;
+  }
+  body:not(.stage).taking #self {
+    top: 8px;
+    width: 155px;
+    pointer-events: none;
+  }
+  body.stage #takeNote {
+    display: none;
+  }
+}
+#takeNote > button {
+  display: inline-flex;
+}
+@media (min-width: 881px) {
+  body.stage:has(#takeNote:not([hidden])) #stageTake {
+    display: none;
+  }
+  body.stage #takeNote {
+    top: 82px;
+    max-height: calc(100dvh - 425px);
+    background: #192639;
+    color: white;
+    border: 1px solid #ffffff25;
+  }
+  body.stage #takeNote p {
+    color: #e4eaf3;
+  }
+  body.stage #takeNote #focusNote {
+    background: var(--accent);
+    color: var(--night);
+  }
+}

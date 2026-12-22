@@ -1,0 +1,8 @@
+/target
+/data
+/.check
+/.tools
+/.browser-cmd
+
+/media/
+.DS_Store
