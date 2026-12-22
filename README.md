@@ -1,5 +1,9 @@
 # Songestra
 
+**Cursor for guitarists.**
+
+[Walkthrough and downloads](https://bes-dev.com/songestra/) · [GitHub Releases](https://github.com/bes-dev/songestra/releases)
+
 Songestra is a desktop workspace for learning songs on guitar. Open a score or transcribe a performance, edit individual parts, then play along with the video. Record a take to compare it with the original or ask for feedback on a particular phrase.
 
 The player, editor and score exports work offline without an account. AI transcription, chat and coaching are optional.
@@ -18,16 +22,31 @@ The player, editor and score exports work offline without an account. AI transcr
 
 If you are upgrading an existing Mac installation from before 0.11.2, see [Library and upgrades](#library-and-upgrades) before the first launch.
 
-Open **Help → System check** to check local dependencies. The check runs without signing in.
+## Requirements and AI setup
 
-| Feature | Additional requirements |
+Open **Help → System check** to see which tools Songestra can find.
+
+| Feature | Requirements |
 | --- | --- |
+| Local scores, playback, editing and export | The desktop app and the platform requirements above |
 | Recording, video conversion and clip extraction | FFmpeg with libx264 |
 | YouTube import | yt-dlp, Node.js and FFmpeg |
 | Reading reference PDFs | Poppler with pdftoppm |
-| Transcription, Ask AI and take feedback | Node.js, Codex CLI, codex-acp, ChatGPT sign-in and model access |
+| Transcription, Ask AI and take feedback | Node.js with npm, Codex CLI, the Codex ACP adapter and a ChatGPT account with access to `gpt-6.3-astra` |
 
-Install the AI tools with `npm install -g @openai/codex @agentclientprotocol/codex-acp`. Restart Songestra and open **Account** to sign in. Songestra uses `gpt-6.3-astra` at high effort through ACP. AI requests use your account quota. Availability and limits depend on your account.
+1. Install [Node.js LTS](https://nodejs.org/en/download), then run:
+
+   ```sh
+   npm install -g @openai/codex @agentclientprotocol/codex-acp
+   codex --version
+   codex-acp --version
+   codex login
+   ```
+
+2. Complete ChatGPT sign-in in the browser. Ensure the npm global binaries are on your PATH, then restart Songestra.
+3. Open **Account** to check connection and quota. Use **Transcribe video** for a new arrangement or **Ask AI** on an open score. Songestra starts the ACP agent itself for each conversation or job.
+
+[Codex setup](https://developers.openai.com/codex/cli/) · [Codex ACP adapter](https://github.com/agentclientprotocol/codex-acp) · [Platform-specific installation](packaging/Setup.txt)
 
 ## Try a song
 
@@ -142,3 +161,8 @@ For Windows and Linux packages, the direct-download site, signing and verificati
 - [Lucide](static/LUCIDE-LICENSE) and [Manrope](static/OFL.txt) provide the interface icons and typeface.
 - The demo combines a [still photograph from Unsplash](https://images.unsplash.com/photo-1510915361894-db8b60106cb1) with a synthesized exercise.
 - [Codex authentication](https://developers.openai.com/codex/auth/), [ACP adapter](https://github.com/agentclientprotocol/codex-acp) and [yt-dlp](https://github.com/yt-dlp/yt-dlp) support optional online workflows.
+
+## License
+
+Songestra's own code is licensed under the [Apache License 2.0](LICENSE).
+Bundled dependencies, media and fonts retain their respective licenses and credits.

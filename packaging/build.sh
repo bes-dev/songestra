@@ -45,6 +45,7 @@ else
   lipo -verify_arch arm64 "$app/MacOS/Songestra"
   python3 packaging/notices.py "$app/Resources/Notices"
   cp packaging/Privacy.txt "$app/Resources/"
+  cp LICENSE "$app/Resources/Notices/Songestra-LICENSE.txt"
   find "$app/Resources" -name .DS_Store -delete
   if otool -L "$app/MacOS/Songestra" | tail -n +2 | grep -Ev '^[[:space:]]+/(usr/lib|System/Library)/'; then
     echo "Unexpected runtime dependency" >&2; exit 1

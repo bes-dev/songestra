@@ -39,6 +39,7 @@ with tempfile.TemporaryDirectory(dir=out) as folder:
     for name in ["Privacy.txt","Setup.txt"]:
         shutil.copy(Path("packaging") / name,root)
     subprocess.run([sys.executable,"packaging/notices.py",str(root/"Notices"),target],check=True)
+    shutil.copy("LICENSE",root/"Notices/Songestra-LICENSE.txt")
     # Cargo source archives can have normalized times before the ZIP epoch.
     for entry in root.rglob("*"):
         if entry.stat().st_mtime < 347155200:
