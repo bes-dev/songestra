@@ -367,9 +367,11 @@ function reveal(show) {
 }
 $("showVideo").onclick = () => reveal($("sourcePanel").hidden);
 source.onchange = () => {
-  const playing = isPlaying() || !video.paused;
+  const wasPlaying = isPlaying() || !video.paused;
   useOriginal(source.value === "original", source.value === "mix");
-  if (playing) play.click();
+  // The synth worker acknowledges Pause asynchronously. Use an explicit start
+  // command when switching sources, otherwise the Play toggle can issue Pause again.
+  if (wasPlaying) begin({ countIn: 0 });
 };
 function setLoop(on) {
   api.isLooping = on;

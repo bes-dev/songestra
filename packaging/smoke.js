@@ -567,6 +567,10 @@ window.__songestraSmoke = async ({
       player.useOriginal(false);
       api.playbackRange = null;
       player.navigateBar(1);
+      await wait(
+        "Worker pause acknowledged",
+        () => api.playerState !== alphaTab.synth.PlayerState.Playing,
+      );
       const old = api.player.output.context;
       const Worklet = window.AudioWorkletNode;
       step(
