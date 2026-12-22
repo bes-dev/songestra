@@ -53,8 +53,8 @@ Open **Help → System check** to see which tools Songestra can find.
 1. Open **Amber Skies** in Library to try synchronized video, or **Touch & Tone** to explore guitar, bass and drums. **Open tabs** accepts GP, MusicXML, alphaTex and ASCII tabs. **New score** starts a blank arrangement.
 2. Select a track. Check other tracks to display them alongside it. **M** mutes a track and **S** solos it. Choose **Tab only**, **Notes + tab** or **Notes only** beside Follow. Songestra remembers this choice for each song.
 3. Double-click the video for full screen. **Fretboard** shows the current fingering. Click a fret to jump to the next matching note. Use the zoom button on the video to enlarge the player's hands.
-4. Choose **Original** for the recording, **Synth** for the score, or **Mix** to hear both. The sliders beside Fretboard open balance, sync, guitar tone and echo controls. If a device change interrupts the synth, use **Song settings → Restart audio**.
-5. Drag across beats or Shift-drag the waveform to select a passage. Use **One bar** to isolate a measure, **A** and **B** for a loop, or **Practice** to rehearse with the other parts or just the click. Speed ranges from 25% to 200%.
+4. Choose **Original** for the recording, **Synth** for the score, or **Mix** to hear both. The sliders beside Fretboard open balance, sync, guitar tone and echo controls. If the synth stalls while starting, Songestra can switch audio output and preserve your position and loop. Press Play again after Audio restored. Use **Song settings → Restart audio** to reconnect after a device change.
+5. Drag across beats or Shift-drag the waveform to select a passage. Use **One bar** to isolate a measure, **A** and **B** for a loop, or **Practice** to rehearse with the other parts or just the click. Speed ranges from 25% to 200%. **Count-in** offers Off, one bar or two bars in every playback mode. It is shared with Practice and Record and also appears in exported HTML lessons. It runs once at the start of playback.
 
 | Shortcut | Action |
 | --- | --- |

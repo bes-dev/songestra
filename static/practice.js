@@ -1,3 +1,4 @@
+import { countInBars } from "./count-preference.js";
 import { player } from "./player.js";
 import { $, notice } from "./ui.js";
 import { request } from "./io.js";
@@ -97,7 +98,6 @@ function showPractice(options = {}) {
     speed.value = value;
     speed.onchange();
   }
-  if (options.countIn !== undefined) $("countIn").checked = options.countIn;
   $("backing").value =
     options.backing === "backing" && s.tracks.length === 1
       ? "all"
@@ -133,7 +133,7 @@ function snapshot() {
     last: to,
     speed: parseFloat(speed.value),
     click: click.enabled(),
-    countIn: $("countIn").checked,
+    countIn: countInBars() > 0,
     backing: player.original
       ? "original"
       : player.mixed
@@ -188,7 +188,7 @@ $("rehearse").onclick = () => {
   focusRange();
   mix();
   player.setLoop(true);
-  player.begin({ countIn: $("countIn").checked });
+  player.begin();
 };
 
 async function restore(id, reference, bar, local) {

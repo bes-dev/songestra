@@ -190,6 +190,14 @@
           <option>1.5×</option>
           <option value="custom">Custom…</option>
         </select>
+        <label id="countControl"
+          >Count-in
+          <select id="countIn" aria-label="Count-in">
+            <option value="0">Off</option>
+            <option value="1">1 bar</option>
+            <option value="2">2 bars</option>
+          </select></label
+        >
         <button
           id="tabLoop"
           data-i="repeat-2"
@@ -268,8 +276,12 @@
                 original video</label
               >
               <label
-                ><input id="leadTake" type="checkbox" checked /> One-bar
-                count-in</label
+                >Count-in
+                <select id="leadTake" aria-label="Count-in">
+                  <option value="0">Off</option>
+                  <option value="1">1 bar</option>
+                  <option value="2">2 bars</option>
+                </select></label
               >
               <button id="startTake" class="primary">Start recording</button>
               <input
@@ -338,9 +350,13 @@
                   <option value="silent">Click only</option>
                 </select></label
               >
-              <label class="tickOption"
-                ><input type="checkbox" id="countIn" checked />One-bar
-                count-in</label
+              <label
+                >Count-in
+                <select id="practiceCountIn" aria-label="Count-in">
+                  <option value="0">Off</option>
+                  <option value="1">1 bar</option>
+                  <option value="2">2 bars</option>
+                </select></label
               >
               <button id="rehearse" class="outline" data-i="repeat-2">
                 Rehearse range

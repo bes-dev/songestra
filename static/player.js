@@ -1,5 +1,5 @@
 import { lessonPage, midiBytes } from "./share/export.js";
-import { guardSound } from "./sound.js";
+import { guardSound, resumeAudio } from "./sound.js";
 import {
   $,
   time,
@@ -15,7 +15,9 @@ import {
 import { studioApi } from "./editor/studio.js";
 import { remember, position } from "./projects.js";
 import { saveBlob, request, videoUrl, isDesktop } from "./io.js";
-import { videoPulse, activateClick, countBefore } from "./metronome.js";
+import { countBefore } from "./count-in.js";
+import { countInBars } from "./count-preference.js";
+import { videoPulse, activateClick, clickVolume } from "./metronome.js";
 import { createPlayhead } from "./playhead.js";
 import { createFollower } from "./follower.js";
 import { atTick, atTime, scoreClock } from "./timeline.js";
@@ -41,9 +43,14 @@ let song,
 const sound = guardSound(api, {
   report: notice,
   rememberTick: (t) => (pendingTick = t),
+  interrupted: () => finish(),
 });
 function prepare() {
-  if (!sound.prepare()) return false;
+  if (!sound.prepare()) {
+    if (!api.isReadyForPlayback && $("notice").hidden)
+      notice("Synth audio is loading. Try Play again in a moment.");
+    return false;
+  }
   const tracks = doc.score.tracks;
   const solo = tracks.some((t) => t.playbackInfo.isSolo);
   if (
@@ -99,7 +106,8 @@ const follower = createFollower(
   () => mixed,
   () => (mixed ? Number($("offsetMs").value) / 1000 : 0),
 );
-const active = () => isPlaying() || !!leadCancel || (original && !video.paused);
+const active = () =>
+  isPlaying() || !!leadCancel || !!pendingStart || (original && !video.paused);
 const playback = new EventTarget();
 function finish() {
   playback.dispatchEvent(new Event("finish"));
@@ -117,7 +125,7 @@ function passage() {
       ]
     : [current + 1, count()];
 }
-let timer, leadCancel;
+let timer, leadCancel, pendingStart;
 const practicing = () => !$("practicePanel").hidden;
 const rate = () => parseFloat(speed.value) || 1;
 const bounds = (i) => api.tickCache.getMasterBar(doc.score.masterBars[i]);
@@ -230,6 +238,7 @@ function stopLead() {
   $("tabsPage").classList.remove("counting");
 }
 function pause() {
+  pendingStart = null;
   stopLead();
   follower.stop();
   video.pause();
@@ -474,15 +483,23 @@ document.addEventListener("keydown", (e) => {
   }
 });
 function begin({
-  countIn = false,
+  countIn = countInBars(),
   onStart,
   onError = (e) => notice(e.message),
 } = {}) {
   stopLead();
   if (!timer || (original ? !linked() : !prepare())) return false;
   const ctx = api.player?.output?.context;
-  if (original) activateClick().catch(onError);
+  if (original) activateClick().catch(() => {});
+  const attempt = {};
+  const fail = (error) => {
+    if (pendingStart !== attempt) return;
+    pause();
+    onError(error);
+  };
   const run = () => {
+    if (pendingStart !== attempt) return;
+    pendingStart = null;
     stopLead();
     if (original) {
       video
@@ -490,19 +507,24 @@ function begin({
         .then(() => {
           if (!video.paused) onStart?.();
         })
-        .catch(onError);
-    } else {
-      if (mixed) follower.start();
-      if (api.play() === false) {
-        onError(Error("Playback is unavailable."));
-        return;
-      }
-      onStart?.();
+        .catch((error) => {
+          icon(false);
+          onError(error);
+        });
+      return;
     }
+    if (api.play() === false) {
+      pause();
+      onError(Error("Playback is unavailable."));
+      return;
+    }
+    if (mixed) follower.start();
+    onStart?.();
   };
   if (countIn && !ctx) return false;
+  pendingStart = attempt;
   if (countIn) {
-    ctx.resume().catch(onError);
+    resumeAudio(ctx).catch(fail);
     const bar = doc.score.masterBars[current];
     const beats = bar.timeSignatureNumerator;
     const span = (times[current + 1] ?? duration()) - times[current];
@@ -517,13 +539,18 @@ function begin({
     icon(true);
     leadCancel = countBefore(
       ctx,
-      bar.timeSignatureNumerator,
+      beats,
+      countIn,
       beatSeconds,
+      clickVolume(),
       (n) => {
         text($("lead"), "Count in · " + n);
       },
       run,
     );
+  } else if (!original && ctx?.state !== "running") {
+    icon(true);
+    resumeAudio(ctx).then(run, fail);
   } else run();
   return true;
 }
@@ -535,12 +562,7 @@ play.onclick = () => {
   const r = api.playbackRange;
   if (r && (lastTick < r.startTick || lastTick >= r.endTick - 1))
     seek(r.startTick);
-  begin({
-    countIn:
-      practicing() &&
-      $("countIn").checked &&
-      Math.abs(lastTick - (r?.startTick || 0)) < 10,
-  });
+  begin();
 };
 function setSpeed(n) {
   const value = +n.toFixed(3) + "×";

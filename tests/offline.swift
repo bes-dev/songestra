@@ -25,13 +25,16 @@ Timer.scheduledTimer(withTimeInterval:0.5,repeats:true){_ in
  if(!selector || selector.value!==(b('film').hidden?'tab':'both'))return 'initial notation mismatch';
  window.testStarted=true;
  if(!b('film').hidden){b('film').muted=true; b('film').volume=0;}
- b('play').click()
+ b('countIn').value='1';
+ b('play').click();
+ window.heldForCount = b('play').textContent.startsWith('Count in') && Number(b('seek').value)===0;
+
  }
  if(window.testStarted && b('play').textContent==='Pause' && Number(b('seek').value)>0 && !window.switched){
    window.switched=Number(b('seek').value);
    b('display').value='notes';b('display').dispatchEvent(new Event('change'));
  }
- if(!window.switched || b('display').value!=='notes'||Number(b('seek').value)<=window.switched||!b('score').querySelector('svg'))return b('status').textContent;
+ if(!window.heldForCount||!window.switched || b('display').value!=='notes'||Number(b('seek').value)<=window.switched||!b('score').querySelector('svg'))return b('status').textContent;
  return JSON.stringify([b('status').textContent,b('play').textContent,b('seek').value,b('tracks').options.length,document.querySelectorAll('svg').length])})()
  """){r,e in
  let s=String(describing:r ?? "loading")

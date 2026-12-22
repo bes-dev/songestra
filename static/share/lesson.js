@@ -71,7 +71,8 @@ async function launchLesson() {
     running = false,
     original = false,
     frame = 0,
-    last;
+    last,
+    cancelCount;
   const movie = el("movie").textContent;
   if (movie) {
     film.src = object(movie, "video/mp4");
@@ -132,6 +133,8 @@ async function launchLesson() {
   }
   function stop() {
     running = false;
+    cancelCount?.();
+    cancelCount = undefined;
     cancelAnimationFrame(frame);
     api.pause();
     film.pause();
@@ -152,7 +155,7 @@ async function launchLesson() {
     } else draw(t);
     if (running) frame = requestAnimationFrame(follow);
   }
-  async function start() {
+  async function start(withCount = true) {
     if (!clock) return;
     if (running) {
       stop();
@@ -164,6 +167,41 @@ async function launchLesson() {
     )
       seek(range()?.startTick ?? 0);
     running = true;
+    play.textContent = "Pause";
+    const bars = withCount ? Number(el("countIn").value) : 0;
+    if (bars) {
+      const ctx = api.player.output.context;
+      const record = clock.bar(tick),
+        meter = record.masterBar;
+      const beats = meter.timeSignatureNumerator;
+      const i = meter.index;
+      const span = (times[i + 1] ?? film.duration) - times[i];
+      const beat =
+        original && Number.isFinite(span) && span > 0
+          ? span / beats / film.playbackRate
+          : 240 /
+            (clock.bpm(tick) *
+              meter.timeSignatureDenominator *
+              api.playbackSpeed);
+      cancelCount = countBefore(
+        ctx,
+        beats,
+        bars,
+        beat,
+        0.65,
+        (n) => (play.textContent = "Count in · " + n),
+        () => {
+          cancelCount = undefined;
+          beginPlayback();
+        },
+      );
+      ctx.resume().catch((e) => {
+        stop();
+        el("status").textContent = e.message;
+      });
+    } else await beginPlayback();
+  }
+  async function beginPlayback() {
     play.textContent = "Pause";
     try {
       if (original) {
@@ -221,7 +259,7 @@ async function launchLesson() {
     if (original) {
       stop();
       seek(range()?.startTick ?? 0);
-      if (api.isLooping) start();
+      if (api.isLooping) start(false);
     }
   };
   film.onloadedmetadata = () => seek(tick);
@@ -264,8 +302,10 @@ async function launchLesson() {
     applySolo();
   };
   el("loop").onclick = (e) => (api.isLooping = toggle(e.target));
-  el("rate").onchange = (e) =>
-    (film.playbackRate = api.playbackSpeed = parseFloat(e.target.value));
+  el("rate").onchange = (e) => {
+    if (cancelCount) stop();
+    film.playbackRate = api.playbackSpeed = parseFloat(e.target.value);
+  };
   el("restart").onclick = () => {
     stop();
     api.playbackRange = null;
@@ -279,6 +319,7 @@ async function launchLesson() {
     setTimeout(() => URL.revokeObjectURL(link.href), 30000);
   };
   position.oninput = () => {
+    if (cancelCount) stop();
     if (clock) seek((clock.end * position.value) / 10000);
   };
   play.onclick = film.onclick = start;

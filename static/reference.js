@@ -82,7 +82,9 @@ export function leadInMs(ref) {
     meter: [beats, unit],
     bpm,
   } = ref.bars[0];
-  return Math.round((60000 * beats * 4) / (unit * bpm * ref.speed));
+  return Math.round(
+    (60000 * beats * 4 * (ref.countInBars ?? 1)) / (unit * bpm * ref.speed),
+  );
 }
 export function momentBar(ref, moment) {
   return Number.isInteger(moment.bar) &&

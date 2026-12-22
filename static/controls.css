@@ -650,3 +650,13 @@ input[type="range"]::-moz-range-thumb {
 #modal:has(.toolList) #content {
   grid-template-columns: minmax(0, 1fr);
 }
+#countControl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: max-content;
+  font-size: 13px;
+}
+#countControl select {
+  padding: 0 25px 0 8px;
+}

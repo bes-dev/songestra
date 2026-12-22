@@ -11,6 +11,7 @@
 <div class="row"><button id="restart" aria-label="Restart">↤</button><button id="play" disabled>Play</button><span id="bar"></span><input id="seek" aria-label="Position" type="range" min="0" max="10000" value="0">
 <select id="source" aria-label="Audio source" hidden><option>Original</option><option>Synth</option></select>
 <select id="rate" aria-label="Playback speed"><option>0.25×</option><option>0.5×</option><option>0.75×</option><option selected>1×</option><option>1.25×</option></select>
+<select id="countIn" aria-label="Count-in"><option value="0">Count-in off</option><option value="1">Count-in · 1 bar</option><option value="2">Count-in · 2 bars</option></select>
 <button id="loop" aria-pressed="false">Loop</button></div>
 <div class="controls"><select id="display" aria-label="Notation"><option value="tab">Tab only</option><option value="both">Notes + tab</option><option value="notes">Notes only</option></select> <button id="solo" aria-pressed="false">Solo</button> <button id="click" aria-pressed="false">Metronome</button> <button id="gp">Save GP file</button></div>
 <div id="status">Loading the embedded score…</div>

@@ -342,9 +342,9 @@ window.__songestraSmoke = async ({
       "Camera preview",
       () => !$("startTake").disabled && !$("self").hidden,
     );
-    const countPreference = localStorage.getItem("recordCount");
     $("autoReview").checked = false;
-    $("leadTake").checked = false;
+    $("leadTake").value = "0";
+    $("leadTake").dispatchEvent(new Event("change"));
     $("startTake").click();
     await wait(
       "Recording original",
@@ -359,8 +359,6 @@ window.__songestraSmoke = async ({
         camera.getTracks().every((t) => t.readyState === "live"),
     );
     await wait("Local take", () => $("lastTake").textContent === "Play take");
-    if (countPreference === null) localStorage.removeItem("recordCount");
-    else localStorage.setItem("recordCount", countPreference);
     clearInterval(frames);
     tone.stop();
     check(
@@ -476,7 +474,26 @@ window.__songestraSmoke = async ({
     $("metroLevel").oninput({ target: $("metroLevel") });
     if ($("metro").getAttribute("aria-pressed") !== "true") $("metro").click();
     check("Metronome level", Math.abs(api.metronomeVolume - 0.38) < 0.01);
-    $("countIn").checked = true;
+    $("practiceCountIn").value = "1";
+    $("practiceCountIn").dispatchEvent(new Event("change"));
+    check(
+      "Shared count-in",
+      $("countIn").value === "1" && $("leadTake").value === "1",
+    );
+    for (const [original, mixed] of [
+      [true, false],
+      [false, true],
+    ]) {
+      player.useOriginal(original, mixed);
+      $("video").volume = 0;
+      $("tabPlay").click();
+      check(
+        "Count-in holds " + (original ? "Original" : "Mix"),
+        !$("lead").hidden && $("video").paused,
+      );
+      player.pause();
+    }
+    player.useOriginal(false);
     const started = performance.now();
     $("rehearse").click();
     await new Promise((resolve) => setTimeout(resolve, 700));
@@ -501,7 +518,8 @@ window.__songestraSmoke = async ({
     await wait("Single bar loop", () => api.tickPosition > 33800);
     await wait("Loop return", () => api.tickPosition < 31800);
     player.pause();
-    $("countIn").checked = false;
+    $("countIn").value = "0";
+    $("countIn").dispatchEvent(new Event("change"));
     $("metro").click();
     $("metroLevel").value = "65";
     $("metroLevel").oninput({ target: $("metroLevel") });
@@ -534,6 +552,113 @@ window.__songestraSmoke = async ({
         $("tabSpeed").value === "0.75×",
     );
     $("exitPractice").click();
+    // Reject initialization of the worklet deliberately. The guard must detect
+    // a stalled audio clock and rebuild with a working compatibility output.
+    await wait(
+      "Restored synth ready",
+      () => api.isReadyForPlayback && api.player.output?.context,
+    );
+    if (
+      !document.hidden &&
+      window.AudioWorkletNode &&
+      api.settings.player.outputMode ===
+        alphaTab.PlayerOutputMode.WebAudioAudioWorklets
+    ) {
+      player.useOriginal(false);
+      api.playbackRange = null;
+      player.navigateBar(1);
+      const old = api.player.output.context;
+      const Worklet = window.AudioWorkletNode;
+      step(
+        "Injecting worklet failure · context " +
+          old.state +
+          " · " +
+          document.visibilityState,
+      );
+
+      let rejected = false;
+      window.AudioWorkletNode = new Proxy(Worklet, {
+        construct() {
+          rejected = true;
+          throw Error("Injected AudioWorkletNode initialization error");
+        },
+      });
+      $("tabPlay").click();
+      try {
+        await wait("Injected worklet failure", () => rejected);
+      } catch (e) {
+        throw Error(
+          e.message +
+            " " +
+            JSON.stringify({
+              state: api.playerState,
+              tick: api.tickPosition,
+              context: old.state,
+              notice: $("notice").textContent,
+              hidden: document.hidden,
+            }),
+        );
+      }
+      step(
+        JSON.stringify({
+          hidden: document.hidden,
+          state: old.state,
+          tick: api.tickPosition,
+          output: api.settings.player.outputMode,
+        }),
+      );
+      try {
+        await wait(
+          "Compatible synth output",
+          () =>
+            api.settings.player.outputMode ===
+              alphaTab.PlayerOutputMode.WebAudioScriptProcessor &&
+            api.player.output.context !== old &&
+            api.isReadyForPlayback &&
+            $("notice").textContent.includes("Audio restored"),
+        );
+      } catch (e) {
+        throw Error(
+          e.message +
+            " " +
+            JSON.stringify({
+              hidden: document.hidden,
+              state: old.state,
+              tick: api.tickPosition,
+              output: api.settings.player.outputMode,
+              notice: $("notice").textContent,
+            }),
+        );
+      } finally {
+        window.AudioWorkletNode = Worklet;
+      }
+      const fresh = api.player.output.context;
+      const meter = fresh.createAnalyser();
+      const quiet = fresh.createGain();
+      quiet.gain.value = 0;
+      connect.call(meter, quiet);
+      connect.call(quiet, fresh.destination);
+      AudioNode.prototype.connect = function (destination, ...args) {
+        return connect.call(
+          this,
+          destination === fresh.destination ? meter : destination,
+          ...args,
+        );
+      };
+      for (let n = 0; n < 3; n++) {
+        player.navigateBar(n);
+        $("tabPlay").click();
+        await wait("PCM after seek and restart " + (n + 1), () => {
+          meter.getFloatTimeDomainData(signal);
+          return (
+            api.playerState === alphaTab.synth.PlayerState.Playing &&
+            signal.some((x) => Number.isFinite(x) && Math.abs(x) > 0.0001)
+          );
+        });
+        player.pause();
+      }
+      AudioNode.prototype.connect = connect;
+    }
     home();
     $("queue").click();
     check("Queue", $("queuePanel").open);

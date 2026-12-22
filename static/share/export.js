@@ -1,3 +1,4 @@
+import { countBefore } from "../count-in.js";
 import { configureNotation, beatBox } from "../notation.js";
 import { atTime, atTick, scoreClock } from "../timeline.js";
 export function midiBytes(score, settings, track) {
@@ -58,6 +59,7 @@ export async function lessonPage(bytes, track, times, media, notation = "tab") {
     atTime,
     atTick,
     scoreClock,
+    countBefore,
     configureNotation,
     beatBox,
     await code.text(),

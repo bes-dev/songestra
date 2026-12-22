@@ -1,3 +1,4 @@
+import { countInBars } from "./count-preference.js";
 import { $, notice, time } from "./ui.js";
 import { player } from "./player.js";
 import { practice } from "./practice.js";
@@ -174,9 +175,6 @@ async function preview() {
   record.setAttribute("aria-expanded", true);
   $("setupTake").hidden = $("cancelCamera").hidden = false;
   $("startTake").disabled = true;
-  $("leadTake").checked = practice.open()
-    ? $("countIn").checked
-    : localStorage.getItem("recordCount") !== "off";
   $("takeTime").textContent = "Connecting…";
   describe();
   document.querySelector(".rail").scrollTop = 0;
@@ -287,11 +285,9 @@ function start() {
     if ($("tabPlay").disabled) throw Error("Wait for the score to load.");
     player.cueTake();
     const target = practice.snapshot();
-    target.reference.countIn = $("leadTake").checked;
-    localStorage.setItem(
-      "recordCount",
-      target.reference.countIn ? "on" : "off",
-    );
+    const countIn = countInBars();
+    target.reference.countIn = countIn > 0;
+    target.reference.countInBars = countIn;
     const recorder = new MediaRecorder(view.srcObject, {
       videoBitsPerSecond: 2500000,
     });
@@ -332,7 +328,7 @@ function start() {
     }, 500);
     if (
       !player.begin({
-        countIn: target.reference.countIn,
+        countIn,
         onStart: () => {
           if (session !== s || s.stopping) return;
           s.started = true;
