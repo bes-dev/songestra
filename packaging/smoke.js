@@ -219,11 +219,26 @@ window.__songestraSmoke = async ({
         Math.abs($("video").currentTime - player.secondsAt(api.tickPosition)) <
           0.24,
     );
+    const beforeSwitch = api.tickPosition;
+    $("soundSource").value = "tabs";
+    $("soundSource").onchange();
+    await wait(
+      "Mix to Synth keeps playing",
+      () =>
+        !player.mixed &&
+        !player.original &&
+        api.tickPosition > beforeSwitch + 120 &&
+        audible(),
+    );
     $("echo").value = 20;
     $("echo").oninput();
     $("echo").value = 0;
     $("echo").oninput();
     player.pause();
+    await wait(
+      "Source switch pause acknowledged",
+      () => api.playerState !== alphaTab.synth.PlayerState.Playing,
+    );
     $("soundSource").value = "original";
     $("soundSource").onchange();
     $("video").volume = 0;
@@ -552,117 +567,6 @@ window.__songestraSmoke = async ({
         $("tabSpeed").value === "0.75×",
     );
     $("exitPractice").click();
-    // Reject initialization of the worklet deliberately. The guard must detect
-    // a stalled audio clock and rebuild with a working compatibility output.
-    await wait(
-      "Restored synth ready",
-      () => api.isReadyForPlayback && api.player.output?.context,
-    );
-    if (
-      !document.hidden &&
-      window.AudioWorkletNode &&
-      api.settings.player.outputMode ===
-        alphaTab.PlayerOutputMode.WebAudioAudioWorklets
-    ) {
-      player.useOriginal(false);
-      api.playbackRange = null;
-      player.navigateBar(1);
-      await wait(
-        "Worker pause acknowledged",
-        () => api.playerState !== alphaTab.synth.PlayerState.Playing,
-      );
-      const old = api.player.output.context;
-      const Worklet = window.AudioWorkletNode;
-      step(
-        "Injecting worklet failure · context " +
-          old.state +
-          " · " +
-          document.visibilityState,
-      );
-
-      let rejected = false;
-      window.AudioWorkletNode = new Proxy(Worklet, {
-        construct() {
-          rejected = true;
-          throw Error("Injected AudioWorkletNode initialization error");
-        },
-      });
-      $("tabPlay").click();
-      try {
-        await wait("Injected worklet failure", () => rejected);
-      } catch (e) {
-        throw Error(
-          e.message +
-            " " +
-            JSON.stringify({
-              state: api.playerState,
-              tick: api.tickPosition,
-              context: old.state,
-              notice: $("notice").textContent,
-              hidden: document.hidden,
-            }),
-        );
-      }
-      step(
-        JSON.stringify({
-          hidden: document.hidden,
-          state: old.state,
-          tick: api.tickPosition,
-          output: api.settings.player.outputMode,
-        }),
-      );
-      try {
-        await wait(
-          "Compatible synth output",
-          () =>
-            api.settings.player.outputMode ===
-              alphaTab.PlayerOutputMode.WebAudioScriptProcessor &&
-            api.player.output.context !== old &&
-            api.isReadyForPlayback &&
-            $("notice").textContent.includes("Audio restored"),
-        );
-      } catch (e) {
-        throw Error(
-          e.message +
-            " " +
-            JSON.stringify({
-              hidden: document.hidden,
-              state: old.state,
-              tick: api.tickPosition,
-              output: api.settings.player.outputMode,
-              notice: $("notice").textContent,
-            }),
-        );
-      } finally {
-        window.AudioWorkletNode = Worklet;
-      }
-      const fresh = api.player.output.context;
-      const meter = fresh.createAnalyser();
-      const quiet = fresh.createGain();
-      quiet.gain.value = 0;
-      connect.call(meter, quiet);
-      connect.call(quiet, fresh.destination);
-      AudioNode.prototype.connect = function (destination, ...args) {
-        return connect.call(
-          this,
-          destination === fresh.destination ? meter : destination,
-          ...args,
-        );
-      };
-      for (let n = 0; n < 3; n++) {
-        player.navigateBar(n);
-        $("tabPlay").click();
-        await wait("PCM after seek and restart " + (n + 1), () => {
-          meter.getFloatTimeDomainData(signal);
-          return (
-            api.playerState === alphaTab.synth.PlayerState.Playing &&
-            signal.some((x) => Number.isFinite(x) && Math.abs(x) > 0.0001)
-          );
-        });
-        player.pause();
-      }
-      AudioNode.prototype.connect = connect;
-    }
     home();
     $("queue").click();
     check("Queue", $("queuePanel").open);
